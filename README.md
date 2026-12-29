@@ -89,7 +89,13 @@ These guides connect the equations behind each component to the corresponding so
 
 [Profile Builder](docs/thesis-mapping/profile_builder.md) · [Pathway Builder](docs/thesis-mapping/pathway_builder.md) · [Network Builder](docs/thesis-mapping/network_builder.md) · [Simulation Engine](docs/thesis-mapping/simulation_engine.md) · [Reflection Engine](docs/thesis-mapping/reflection_engine.md)
 
-## Third-party licence
+## Licence
+
+The original software in this repository is licensed under the [MIT License](LICENSE). Copyright © 2026 Arian Mashhady.
+
+Third-party components remain subject to their own licences.
+
+### Third-party licence
 
 The bundled D3 library has its own [licence](reflection_engine/emergence_mock/dashboard/components/flow_component/frontend/vendor/LICENSE).
 
