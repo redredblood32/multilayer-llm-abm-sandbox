@@ -1,96 +1,104 @@
 # Multilayer LLM–ABM Sandbox
 
-[Installation](docs/installation.md) · [Worked example](docs/worked-example.md) · [User guides](#guides) · [Equations and code](#mathematical-implementation) · [Citation](#citation)
+**Multilayer LLM–ABM Sandbox** is a tool for designing social simulations without writing code. It combines agent-based modelling (ABM) with large language models (LLMs) to study how individual decisions and interactions give rise to patterns across a population.
 
-Build a population, connect its members and follow their decisions in your browser. The sandbox combines large language models (LLMs) with agent-based modelling (ABM). Each simulated person or household is an Agent. A language model generates each Agent’s responses.
+An agent can represent an individual, a household or an organisation. Researchers specify what each agent can observe, who it can contact and which actions it can take. Agents use language models to interpret information, exchange messages and choose how to respond as events unfold.
 
-The three apps run on your computer. You can use them without programming. This software accompanies [Arian Mashhady’s](https://orcid.org/0009-0003-3248-3131) MPhil thesis at Queensland University of Technology.
+[How it works](#how-it-works) · [Installation](#installation) · [Tutorial](#tutorial) · [Guides](#guides) · [Equations](#mathematical-implementation) · [Thesis and citation](#thesis-and-citation)
 
-> **Try it without an API key.** After [installation](#get-started), describe 100 fictional households in the [bushfire example](docs/worked-example.md#step-1-describe-the-households). Stop at **Locked**. The next step can send text to an online provider and incur [charges](#before-you-spend-money).
+## What makes the sandbox multilayer?
 
-## What you can do with it
+A **layer** organises agents and the relationships through which they can interact. Agents can belong to several layers. Directed links determine who can contact whom within and across them.
 
-| Stage | What you do | What you get |
+![Agents and their connections move from three separate layers onto a shared activation grid.](docs/images/readme/network-layers.gif)
+
+*Three layers come together on the activation grid. Solid lines connect agents within a layer. Dashed lines connect agents across layers.*
+
+The **Simulation Engine** lets researchers create parallel control and treatment conditions for the entire system or for selected layers. They can vary what agents observe, which actions they can take or how they interpret their circumstances while holding other conditions fixed.
+
+## How it works
+
+The sandbox has three applications. Each runs on your computer and opens in your browser.
+
+| Stage | What the researcher specifies | What the system produces |
 |---|---|---|
-| Pre-Simulation | Set target proportions, such as the share of households with a car. You can add responses for Agents to consider. Connect Agents in a network. | A population of Agents with profiles and connections. |
-| Simulation | Set the questions, map, timing and who can talk to whom. Run the simulation. | A record of each decision and the messages Agents exchanged. |
-| Reflection | Trace choices to the evidence Agents cite and group similar reasons into themes. | Spreadsheets of choices, themes and supporting evidence. |
+| **Pre-Simulation** | Population characteristics and target proportions, behavioural assumptions and rules for forming relationships | Synthetic profiles, optional behavioural pathways and networks connecting agents |
+| **Simulation** | Events, timing, information access, tasks and the actions available at each decision point | A record of decisions, interactions and the information agents cite in their responses |
+| **Reflection** | The decisions, groups and questions to examine | Themes linked to the passages that support them, with comparisons and spreadsheet exports |
 
-Language models, API keys and study data are not included.
+### Making behavioural assumptions explicit
 
-## Get started
+The **Profile Builder** constructs a synthetic population from target proportions for each characteristic. A numerical search proposes combinations of characteristics, and a language model checks them against the researcher’s constraints.
 
-On GitHub, select **Code → Download ZIP**. Connect to the internet for setup. Extract the whole download and keep the files together. Use a local drive outside cloud storage.
+The optional **Pathway Builder** generates candidate behavioural pathways. Each pathway describes how several characteristics might jointly influence a decision. Researchers can inspect and vary these assumptions before the simulation.
 
-| Computer | Free space | Folder | Install | Start |
+![Pathway Builder highlights the profile facts and pathways used in successive answers.](docs/images/readme/behavioural-pathways.gif)
+
+*Blue circles represent profile facts. Orange diamonds represent possible pathways. As the agent answers each question, green highlights show which facts and pathways it used.*
+
+### Following decisions over time
+
+The **Network Builder** establishes which agents can communicate. In the Simulation Engine, researchers use a visual canvas to define when events occur, who acts and how one interaction can lead to another. As conditions change, an agent may receive new information, encounter a different task or gain access to an action that was previously unavailable.
+
+## Research applications
+
+Researchers can compare how decisions vary across groups, over time and under different experimental conditions. They can also examine whether agents who made the same choice gave similar reasons.
+
+The **Reflection Engine** groups the reasons agents give into themes. Among agents who made the same choice, it can flag those who drew on unusual sources of information. Researchers can follow each theme back to the relevant passages and develop hypotheses for further study. An agent’s account alone cannot establish what caused its decision or how a person would behave.
+
+## Installation
+
+On GitHub, select **Code → Download ZIP**. Extract the entire archive to a local drive outside cloud storage. You need an internet connection for installation.
+
+| Platform | Free space | Folder | Install once | Start each time |
 |---|---|---|---|---|
-| Windows 11, x64 | At least 10 GB on NTFS | `Windows` | `Install.cmd` | `Start.cmd` |
-| Mac with Apple silicon | At least 5 GB | `macOS` | `Install.command` | `Start.command` |
+| [Windows 11, x64](docs/installation.md#windows) | At least 10 GB on NTFS | `Windows` | `Install.cmd` | `Start.cmd` |
+| [Mac with Apple silicon](docs/installation.md#mac) | At least 5 GB | `macOS` | `Install.command` | `Start.command` |
 
-1. Open the folder for your computer.
-2. Double-click the install file. Wait for "Installation complete. Double-click Start."
-3. Press any key on Windows or Return on a Mac to close the installer.
-4. Double-click the start file. The home page opens in your browser. Keep the start window open.
-5. Select "Pre-Simulation". Profile Builder opens.
+Double-click the installer for your platform. Once installation finishes, double-click the start file. Keep the start window open while you work. The home page opens in your browser.
 
-In Profile Builder, enter the [four example targets](docs/worked-example.md#step-1-describe-the-households) and select **Lock Optimizer Setup**. You can inspect the setup without running a model.
+See the [installation guide](docs/installation.md) for setup help, storage locations and instructions for closing the applications.
 
-Next time, open the start file directly. For help, see [Installation](docs/installation.md#if-setup-stops).
+### Before you spend money
 
-## From a decision to its evidence
+You can install and open the applications without an API key. OpenAI and OpenRouter receive the text you send and may charge per request. Charges can begin when you select **Review viability rules** in Profile Builder.
 
-Could a household without a car leave after a bushfire warning? In this fictional example, the household mentions a neighbour’s offer of a lift. Reflection shows the words behind that explanation.
+You can use a downloaded model locally through Ollama. Models marked `:cloud` or `-cloud` operate online. If you include behavioural pathways, the Simulation Engine sends text to OpenRouter to search those pathways, even when the agent uses a local model. This requires an OpenRouter API key.
 
-![Reflection highlights the neighbour’s offer of a lift in a simulated household’s answer.](docs/images/reflection/household-answer.png)
+Keep API keys and project files out of shared storage. Closing a browser tab can leave a paid task active. Save your work and stop active tasks before [closing the applications](docs/installation.md#close-the-apps).
 
-Use the [worked example](docs/worked-example.md) to check whether the offer reached the household before its decision. Each run can produce different messages and choices.
+## Tutorial
+
+Follow the [fictional bushfire tutorial](docs/worked-example.md) to build a population, connect households, introduce a warning and examine how households respond. You can complete the [first step](docs/worked-example.md#step-1-describe-the-households) without a model or API key. For the free exercise, stop when Profile Builder displays **Locked**.
 
 ## Guides
 
-| Guide | What you can do |
+| Component | User guide |
 |---|---|
-| [Installation](docs/installation.md) | Fix setup problems, find your data and close the apps. |
-| [Worked example](docs/worked-example.md) | Check whether a neighbour’s offer of a lift helped a household leave. |
-| [Profile Builder](presim/docs/user_manual/profile_builder.md) | Create a population. |
-| [Pathway Builder](presim/docs/user_manual/pathway_builder.md) | Add possible responses, called pathways. This step is optional. |
-| [Network Builder](presim/docs/user_manual/network_builder.md) | Prepare the population for Simulation, even if Agents have no connections. |
-| [Simulation Engine](sim/docs/user_manual/simulation_engine.md) | Import a network, run a scenario and save decisions. |
-| [Reflection Engine](docs/reflection.md) | Examine decisions and export spreadsheets. |
-| [Architecture](docs/architecture.md) | See how the apps share data. |
-| [Testing](docs/testing.md) | Run tests and check the package. |
+| Profile Builder | [Construct a population from target proportions](presim/docs/user_manual/profile_builder.md) |
+| Pathway Builder | [Specify how profile characteristics might shape a decision](presim/docs/user_manual/pathway_builder.md) |
+| Network Builder | [Define relationships within and between groups](presim/docs/user_manual/network_builder.md) |
+| Simulation Engine | [Design a scenario and configure agent interactions](sim/docs/user_manual/simulation_engine.md) |
+| Reflection Engine | [Examine decisions, compare themes and export results](docs/reflection.md) |
 
-## Mathematical implementation
+The [system architecture guide](docs/architecture.md) explains how the applications exchange information and where each operation is implemented.
 
-These guides link the main equations in Arian Mashhady’s MPhil thesis, *A multilayer sandbox for designing LLM-driven agent-based simulations in the social sciences*, to the code that implements them.
+### Mathematical implementation
 
-| Equation guide | Topics |
-|---|---|
-| [Profile Builder](docs/thesis-mapping/profile_builder.md) | Population targets, sampling and profile selection |
-| [Pathway Builder](docs/thesis-mapping/pathway_builder.md) | Variable groups, repetition and pathway depth |
-| [Network Builder](docs/thesis-mapping/network_builder.md) | Encounters, stopping criteria and directed links |
-| [Simulation Engine](docs/thesis-mapping/simulation_engine.md) | Turn allowances, decisions, communication and memory |
-| [Reflection Engine](docs/thesis-mapping/reflection_engine.md) | Evidence, themes and comparisons between groups |
+These guides connect the equations behind each component to the corresponding source code.
 
-## Before you spend money
-
-You can open the apps without an account. OpenAI and OpenRouter receive your text and may charge per request. Charges can start at "Review viability rules".
-
-An API key gives the app access to your account. Treat it like a password. Keep keys and run data out of shared storage and the downloaded folder.
-
-Local Ollama models have no provider fee. Models ending in `:cloud` or `-cloud` run online. If you use pathways, Simulation needs an OpenRouter key and sends text online even with a local model.
-
-Closing a tab can leave a paid run going. Save your work and stop active runs before [closing the apps](docs/installation.md#close-the-apps).
-
-## Citation
-
-Please cite **Arian Mashhady**, *Multilayer LLM–ABM Sandbox*, the release year, the version you used and its GitHub release URL. If you use a development snapshot, record the full commit ID. See [CITATION.cff](CITATION.cff) for the author’s ORCID and software metadata.
-
-## Testing and support
-
-See the [testing guide](docs/testing.md) for installation checks and offline tests, and the [changelog](CHANGELOG.md) for changes and known limitations.
-
-When reporting an issue, include your operating system, version or commit, the steps to reproduce it with fictional inputs, and what you expected and observed. Omit API keys, private paths, raw logs, participant information and research files.
+[Profile Builder](docs/thesis-mapping/profile_builder.md) · [Pathway Builder](docs/thesis-mapping/pathway_builder.md) · [Network Builder](docs/thesis-mapping/network_builder.md) · [Simulation Engine](docs/thesis-mapping/simulation_engine.md) · [Reflection Engine](docs/thesis-mapping/reflection_engine.md)
 
 ## Third-party licence
 
 The bundled D3 library has its own [licence](reflection_engine/emergence_mock/dashboard/components/flow_component/frontend/vendor/LICENSE).
+
+## Thesis and citation
+
+This repository provides the companion software for [Arian Mashhady](https://orcid.org/0009-0003-3248-3131)’s MPhil thesis at Queensland University of Technology.
+
+Mashhady, A. (2026). *A multilayer sandbox for designing LLM-driven agent-based simulations in the social sciences* [Master of Philosophy thesis]. Queensland University of Technology.
+
+Cite the thesis when discussing the modelling framework. If you use the sandbox in your research, also cite the version you used.
+
+For *Multilayer LLM–ABM Sandbox* by Arian Mashhady, include the release year, version number and GitHub release URL. For a development snapshot, include the full commit ID. See [CITATION.cff](CITATION.cff) for the software metadata.
