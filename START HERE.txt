@@ -1,0 +1,42 @@
+Multilayer LLM–ABM Sandbox
+
+Build a population, run a simulation and study the decisions in your browser.
+You do not need to program.
+
+Connect to the internet for setup. Extract the whole download to a local
+drive outside cloud storage. Keep the folders together.
+
+Windows 11 on an x64 PC
+Allow at least 10 GB free on an NTFS drive.
+
+1. In the Windows folder, double-click Install.cmd.
+2. Wait for "Installation complete. Double-click Start."
+3. Press any key to close the installer.
+4. Double-click Start.cmd. Keep the command window open.
+
+Mac with Apple silicon
+Allow at least 5 GB free on a local drive.
+
+1. In the macOS folder, double-click Install.command.
+2. Wait for "Installation complete. Double-click Start."
+3. Press Return to close the installer.
+4. Double-click Start.command. Keep Terminal open.
+
+Try it without paying
+
+Select "Pre-Simulation" on the home page. Profile Builder opens.
+Follow Step 1 in docs/worked-example.md to describe 100 fictional households.
+Select "Lock Optimizer Setup". Stop when you see "Locked".
+
+Online services receive your text and may charge from "Review viability rules"
+onwards. Keep keys and run data private.
+
+Close the apps
+
+Closing a tab can leave a paid run going. Save your work and stop active runs.
+In the start window, press Enter on Windows or Return on a Mac.
+
+Next time, open Start.cmd on Windows or Start.command on a Mac.
+
+Open docs/installation.md for setup help and data folders.
+Open README.md for the guides, costs and privacy advice.

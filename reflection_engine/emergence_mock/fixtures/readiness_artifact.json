@@ -1,0 +1,465 @@
+{
+  "schema": "reflection_run_artifact",
+  "measurement": {
+    "run_id": "portable-readiness",
+    "agent_types": [
+      {
+        "agent_type": "Citizen",
+        "agent_type_id": "type"
+      },
+      {
+        "agent_type": "Other",
+        "agent_type_id": "other"
+      }
+    ],
+    "observations": [
+      {
+        "observation_id": "r0",
+        "agent_id": 1,
+        "agent_type_id": "type",
+        "surfaced_response": "Recorded answer 0",
+        "context": {
+          "decision_point": 0,
+          "tick": 0,
+          "abm_colour": "blue",
+          "contacted_before_decision": true,
+          "routed_task_id": "task",
+          "task_id": "task",
+          "task_title": "Choose",
+          "action_space_id": "space"
+        },
+        "realised_action": {
+          "key": "yes",
+          "label": "Yes"
+        }
+      },
+      {
+        "observation_id": "r1",
+        "agent_id": 1.0,
+        "agent_type_id": "type",
+        "surfaced_response": "Recorded answer 1",
+        "context": {
+          "decision_point": 0,
+          "tick": 1,
+          "abm_colour": "blue",
+          "contacted_before_decision": false,
+          "routed_task_id": "task",
+          "task_id": "task",
+          "task_title": "Choose",
+          "action_space_id": "space"
+        },
+        "realised_action": {
+          "key": "no",
+          "label": "No"
+        }
+      },
+      {
+        "observation_id": "r2",
+        "agent_id": "1",
+        "agent_type_id": "type",
+        "surfaced_response": "Recorded answer 2",
+        "context": {
+          "decision_point": 0,
+          "tick": 2,
+          "abm_colour": "blue",
+          "contacted_before_decision": true,
+          "routed_task_id": "task",
+          "task_id": "task",
+          "task_title": "Choose",
+          "action_space_id": "space"
+        },
+        "realised_action": {
+          "key": "yes",
+          "label": "Yes"
+        }
+      },
+      {
+        "observation_id": "r3",
+        "agent_id": 0,
+        "agent_type_id": "type",
+        "surfaced_response": "Recorded answer 3",
+        "context": {
+          "decision_point": 1,
+          "tick": 3,
+          "abm_colour": "blue",
+          "contacted_before_decision": false,
+          "routed_task_id": "task",
+          "task_id": "task",
+          "task_title": "Choose",
+          "action_space_id": "space"
+        },
+        "realised_action": {
+          "key": "no",
+          "label": "No"
+        }
+      },
+      {
+        "observation_id": "r4",
+        "agent_id": "peer",
+        "agent_type_id": "type",
+        "surfaced_response": "Recorded answer 4",
+        "context": {
+          "decision_point": 1,
+          "tick": 4,
+          "abm_colour": "blue",
+          "contacted_before_decision": true,
+          "routed_task_id": "task",
+          "task_id": "task",
+          "task_title": "Choose",
+          "action_space_id": "space"
+        },
+        "realised_action": {
+          "key": "yes",
+          "label": "Yes"
+        }
+      },
+      {
+        "observation_id": "r5",
+        "agent_id": 1,
+        "agent_type_id": "type",
+        "surfaced_response": "Recorded answer 5",
+        "context": {
+          "decision_point": 1,
+          "tick": 5,
+          "abm_colour": "blue",
+          "contacted_before_decision": false,
+          "routed_task_id": "task",
+          "task_id": "task",
+          "task_title": "Choose",
+          "action_space_id": "space"
+        },
+        "realised_action": {
+          "key": "no",
+          "label": "No"
+        }
+      },
+      {
+        "observation_id": "r6",
+        "agent_id": 1,
+        "agent_type_id": "type",
+        "surfaced_response": "Recorded answer 6",
+        "context": {
+          "decision_point": 2,
+          "tick": 6,
+          "abm_colour": "blue",
+          "contacted_before_decision": false,
+          "routed_task_id": "task",
+          "task_id": "task",
+          "task_title": "Choose",
+          "action_space_id": "space"
+        },
+        "realised_action": {
+          "key": "yes",
+          "label": "Yes"
+        }
+      }
+    ],
+    "identity_catalogues": {
+      "action_space_catalog": {
+        "space": {
+          "options": [
+            {
+              "key": "yes",
+              "label": "Yes"
+            },
+            {
+              "key": "no",
+              "label": "No"
+            }
+          ]
+        }
+      }
+    },
+    "tables": {
+      "low_to_high_mapping_table": [
+        {
+          "observation_id": "r0",
+          "signal_id": "s0",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e0",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "r1",
+          "signal_id": "s1",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e1",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "r2",
+          "signal_id": "s2",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e2",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "r3",
+          "signal_id": "s3",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e3",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "r4",
+          "signal_id": "s4",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e4",
+          "agent_type_id": "type"
+        }
+      ],
+      "low_level_signal_table": [
+        {
+          "signal_id": "s0",
+          "atomic_note": "Recorded note 0"
+        },
+        {
+          "signal_id": "s1",
+          "atomic_note": "Recorded note 1"
+        },
+        {
+          "signal_id": "s2",
+          "atomic_note": "Recorded note 2"
+        },
+        {
+          "signal_id": "s3",
+          "atomic_note": "Recorded note 3"
+        },
+        {
+          "signal_id": "s4",
+          "atomic_note": "Recorded note 4"
+        }
+      ],
+      "high_level_category_table": [
+        {
+          "agent_type_id": "type",
+          "highlevel_id": "supplies",
+          "highlevel_label": "Supplies",
+          "source_node_ids": []
+        },
+        {
+          "agent_type_id": "type",
+          "highlevel_id": "care",
+          "highlevel_label": "Care",
+          "source_node_ids": []
+        },
+        {
+          "agent_type_id": "type",
+          "highlevel_id": "zero",
+          "highlevel_label": "Known but unused",
+          "source_node_ids": []
+        },
+        {
+          "agent_type_id": "other",
+          "highlevel_id": "other-theme",
+          "highlevel_label": "Other type theme",
+          "source_node_ids": []
+        }
+      ],
+      "hierarchy_node_table": [],
+      "low_level_inventory_table": [
+        {
+          "agent_type_id": "type",
+          "inventory_id": "kits",
+          "label": "Kits"
+        }
+      ],
+      "category_presence_table": [
+        {
+          "observation_id": "r0",
+          "agent_type_id": "type",
+          "highlevel_id": "supplies",
+          "category_present": true
+        },
+        {
+          "observation_id": "r1",
+          "agent_type_id": "type",
+          "highlevel_id": "supplies",
+          "category_present": true
+        },
+        {
+          "observation_id": "r2",
+          "agent_type_id": "type",
+          "highlevel_id": "supplies",
+          "category_present": true
+        },
+        {
+          "observation_id": "r3",
+          "agent_type_id": "type",
+          "highlevel_id": "supplies",
+          "category_present": true
+        },
+        {
+          "observation_id": "r4",
+          "agent_type_id": "type",
+          "highlevel_id": "supplies",
+          "category_present": true
+        },
+        {
+          "observation_id": "r0",
+          "agent_type_id": "type",
+          "highlevel_id": "care",
+          "category_present": true
+        },
+        {
+          "observation_id": "r2",
+          "agent_type_id": "type",
+          "highlevel_id": "care",
+          "category_present": true
+        }
+      ],
+      "observation_profile_table": [
+        {
+          "observation_id": "r0",
+          "agent_type_id": "type",
+          "profile_status": "frozen"
+        },
+        {
+          "observation_id": "r1",
+          "agent_type_id": "type",
+          "profile_status": "frozen"
+        },
+        {
+          "observation_id": "r2",
+          "agent_type_id": "type",
+          "profile_status": "frozen"
+        },
+        {
+          "observation_id": "r3",
+          "agent_type_id": "type",
+          "profile_status": "frozen"
+        },
+        {
+          "observation_id": "r4",
+          "agent_type_id": "type",
+          "profile_status": "frozen"
+        },
+        {
+          "observation_id": "r5",
+          "agent_type_id": "type",
+          "profile_status": "semantic_failure"
+        },
+        {
+          "observation_id": "r6",
+          "agent_type_id": "type",
+          "profile_status": "frozen"
+        }
+      ]
+    },
+    "provenance": {
+      "evidence_catalog_table": [
+        {
+          "evidence_ref_id": "e0",
+          "answer_unit_id": "r0",
+          "agent_type_id": "type",
+          "source_type": "behavioral_pathway",
+          "source_agent_id": 1,
+          "canonical_reflection_text": "Follow the carefully recorded emergency supply pathway with the same long opening Follow the carefully recorded emergency supply pathway with the same long opening first distinct ending"
+        },
+        {
+          "evidence_ref_id": "e1",
+          "answer_unit_id": "r1",
+          "agent_type_id": "type",
+          "source_type": "behavioral_pathway",
+          "source_agent_id": 1.0,
+          "canonical_reflection_text": "Follow the carefully recorded emergency supply pathway with the same long opening Follow the carefully recorded emergency supply pathway with the same long opening second distinct ending"
+        },
+        {
+          "evidence_ref_id": "e2",
+          "answer_unit_id": "r2",
+          "agent_type_id": "type",
+          "source_type": "other_agent_report",
+          "source_agent_id": 0,
+          "canonical_reflection_text": "Neighbour shared the recorded message"
+        },
+        {
+          "evidence_ref_id": "e3",
+          "answer_unit_id": "r3",
+          "agent_type_id": "type",
+          "source_type": "profile_fact",
+          "source_agent_id": 0,
+          "canonical_reflection_text": "preparedness 3: ready"
+        },
+        {
+          "evidence_ref_id": "e4",
+          "answer_unit_id": "r4",
+          "agent_type_id": "type",
+          "source_type": "profile_fact",
+          "source_agent_id": "peer",
+          "canonical_reflection_text": "preparedness 4: ready"
+        }
+      ],
+      "chain_step_table": [
+        {
+          "answer_unit_id": "r0",
+          "reasoning_stage": "narrowing",
+          "source_type": "behavioral_pathway",
+          "evidence_ref_id": "e0",
+          "rendered_segment_text": "Follow the carefully recorded emergency supply pathway with the same long opening Follow the carefully recorded emergency supply pathway with the same long opening first distinct ending",
+          "reasoning_contribution": "A recorded supporting citation",
+          "chain_position": 1
+        },
+        {
+          "answer_unit_id": "r1",
+          "reasoning_stage": "narrowing",
+          "source_type": "behavioral_pathway",
+          "evidence_ref_id": "e1",
+          "rendered_segment_text": "Follow the carefully recorded emergency supply pathway with the same long opening Follow the carefully recorded emergency supply pathway with the same long opening second distinct ending",
+          "reasoning_contribution": "A recorded supporting citation",
+          "chain_position": 1
+        },
+        {
+          "answer_unit_id": "r2",
+          "reasoning_stage": "narrowing",
+          "source_type": "other_agent_report",
+          "evidence_ref_id": "e2",
+          "rendered_segment_text": "Neighbour shared the recorded message",
+          "reasoning_contribution": "A recorded supporting citation",
+          "chain_position": 1
+        },
+        {
+          "answer_unit_id": "r3",
+          "reasoning_stage": "narrowing",
+          "source_type": "profile_fact",
+          "evidence_ref_id": "e3",
+          "rendered_segment_text": "preparedness 3: ready",
+          "reasoning_contribution": "A recorded supporting citation",
+          "chain_position": 1
+        },
+        {
+          "answer_unit_id": "r4",
+          "reasoning_stage": "narrowing",
+          "source_type": "profile_fact",
+          "evidence_ref_id": "e4",
+          "rendered_segment_text": "preparedness 4: ready",
+          "reasoning_contribution": "A recorded supporting citation",
+          "chain_position": 1
+        },
+        {
+          "answer_unit_id": "r0",
+          "reasoning_stage": "narrowing",
+          "source_type": "behavioral_pathway",
+          "evidence_ref_id": "e0",
+          "rendered_segment_text": "Follow the carefully recorded emergency supply pathway with the same long opening Follow the carefully recorded emergency supply pathway with the same long opening first distinct ending",
+          "reasoning_contribution": "A recorded supporting citation",
+          "chain_position": 2
+        }
+      ]
+    }
+  }
+}

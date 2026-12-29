@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation workspace</title>
+<style>
+body{margin:0 auto;max-width:860px;padding:7vh 6vw;font:17px/1.55 system-ui;color:#153530;background:#f6f8f5}
+h1{font:normal clamp(32px,6vw,58px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:.4em 0}
+small{font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#306b5c}
+nav{display:grid;gap:10px;margin:30px 0}
+a{display:grid;grid-template-columns:44px 1fr 26px;align-items:center;color:inherit;text-decoration:none;background:white;padding:20px;border:1px solid #cfddd7;border-radius:10px}
+a:hover,a:focus{outline:2px solid #306b5c}
+.app{display:block;font-size:20px}details{padding:12px 0;border-top:1px solid #cfddd7}summary{cursor:pointer;font-weight:600}footer{margin-top:20px;font-size:14px}
+</style>
+<small>Local workspace</small>
+<h1>Agent-based simulation</h1>
+<p>Start with "Pre-Simulation" or open the app where you left off.</p>
+<nav>
+<a href="{{presim}}" target="_blank" rel="noopener"><small>01</small><span><span class="app">Pre-Simulation</span>Build profiles, behavioural pathways and a network.</span>↗</a>
+<a href="{{sim}}" target="_blank" rel="noopener"><small>02</small><span><span class="app">Simulation</span>Import the network, design the scenario and run it.</span>↗</a>
+<a href="{{reflection_engine}}" target="_blank" rel="noopener"><small>03</small><span><span class="app">Reflection</span>Inspect decisions and their evidence, then export results.</span>↗</a>
+</nav>
+<details><summary>Try a free example</summary>
+<p>How did a household without a car manage to leave after a bushfire warning?</p>
+<p>Read this fictional example without running a model.</p>
+<p>In "Pre-Simulation", find a household near bushland without a car. It has a link to a neighbour with a car. A third household lives away from bushland.</p>
+<p>In "Simulation", all three receive a bushfire warning. The neighbour offers a lift. The household without a car chooses to leave. The third household stays home.</p>
+<p>In "Reflection", check that the offer reached the household before it chose to leave. Read its answer to see if it says the lift made leaving possible.</p>
+<p>Open <code>docs/worked-example.md</code> in the downloaded folder to follow the steps.</p></details>
+<details><summary>Help and costs</summary><p>Opening an app is free. Online services receive the text you send and may charge for each request. Open <code>README.md</code> in the downloaded folder for the guides.</p>
+<p>Keep the start window open while you work. Save your work and stop any runs before pressing Enter or Return in that window.</p></details>
+<footer>Runs on this computer</footer>
+</html>

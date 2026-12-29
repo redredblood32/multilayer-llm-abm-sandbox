@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision rules</title><link rel="stylesheet" href="rules.css"></head>
+<body><main id="view">
+  <header class="top">
+    <span id="export-wrap"><button class="btn" id="export" type="button">Export functions (0)</button></span>
+  </header>
+  <div class="board">
+    <section id="cohort" class="panel" aria-labelledby="cohort-label">
+      <h2 id="cohort-label" class="panel-label">Choose a cohort</h2>
+      <div id="grid"></div>
+      <p id="announce" class="sr" aria-live="polite"></p>
+    </section>
+    <section id="menu" class="panel" aria-labelledby="menu-title">
+      <div id="menu-head"></div>
+      <div id="rules"></div>
+    </section>
+    <section id="side" aria-label="Rule diagnostics">
+      <div id="comparisons" aria-label="Which information predicts"></div>
+      <section id="evidence" aria-label="Evidence charts"></section>
+    </section>
+  </div>
+</main><div id="tip" role="tooltip" hidden></div>
+<script type="module" src="rules.js"></script></body></html>

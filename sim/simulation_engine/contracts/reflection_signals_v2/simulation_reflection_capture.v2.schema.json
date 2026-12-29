@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reflection.local/contracts/simulation_reflection_capture.v2.schema.json",
+  "title": "Simulation reflection raw diagnostic capture v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "contract_revision",
+    "collector",
+    "readiness",
+    "capture_events",
+    "accepted_envelopes",
+    "candidate_reflection_payload",
+    "context_tables"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "simulation_reflection_capture.v2"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract_revision": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "collector": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "started_at",
+        "finalized_at",
+        "finalized_status"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "simulation_reflection_collector.v2"
+        },
+        "started_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finalized_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finalized_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "readiness": {
+      "type": "object",
+      "required": [
+        "canonical_ready",
+        "canonical_withheld_reason",
+        "capture_attempt_count",
+        "accepted_envelope_count",
+        "rejected_envelope_count",
+        "missing_envelope_count",
+        "duplicate_decision_context_count",
+        "decision_context_count",
+        "task_count",
+        "completed_task_count",
+        "failed_task_count"
+      ],
+      "properties": {
+        "canonical_ready": {
+          "type": "boolean"
+        },
+        "canonical_withheld_reason": {
+          "type": "string"
+        },
+        "capture_attempt_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted_envelope_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rejected_envelope_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_envelope_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_decision_context_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decision_context_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "task_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed_task_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_task_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "capture_events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "accepted_envelopes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "candidate_reflection_payload": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "context_tables": {
+      "type": "object",
+      "required": [
+        "grid_state_table",
+        "agent_placement_table",
+        "simulation_tool_call_table",
+        "docking_protocol_table",
+        "group_action_table"
+      ],
+      "properties": {
+        "grid_state_table": {
+          "type": "array"
+        },
+        "agent_placement_table": {
+          "type": "array"
+        },
+        "simulation_tool_call_table": {
+          "type": "array"
+        },
+        "docking_protocol_table": {
+          "type": "array"
+        },
+        "harness_trace_table": {
+          "type": "array"
+        },
+        "group_action_table": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    },
+    "stale_artifacts_quarantined": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "original_path",
+          "quarantined_path",
+          "artifact_generation"
+        ],
+        "properties": {
+          "original_path": {
+            "type": "string"
+          },
+          "quarantined_path": {
+            "type": "string"
+          },
+          "artifact_generation": {
+            "enum": [
+              "current_v2",
+              "legacy_v1"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "collector_errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/collectorError"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "collectorError": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

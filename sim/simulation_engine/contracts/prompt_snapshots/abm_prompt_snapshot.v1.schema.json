@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "abm_prompt_snapshot.v1.schema.json",
+  "title": "ABM Prompt Snapshot",
+  "$defs": {
+    "agentId": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {"type": "integer"}
+      ]
+    },
+    "subgridBase": {
+      "type": "object",
+      "required": ["subgrid_id", "attributes"],
+      "properties": {
+        "subgrid_id": {"type": "integer"},
+        "attributes": {
+          "type": "object",
+          "required": ["subgrid_colour"],
+          "properties": {
+            "subgrid_colour": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "subgrid": {
+      "allOf": [
+        {"$ref": "#/$defs/subgridBase"},
+        {
+          "properties": {
+            "attributes": {
+              "not": {"required": ["agent_ids"]}
+            }
+          }
+        }
+      ]
+    },
+    "fullSubgrid": {
+      "allOf": [
+        {"$ref": "#/$defs/subgridBase"},
+        {
+          "properties": {
+            "attributes": {
+              "required": ["agent_ids"],
+              "properties": {
+                "agent_ids": {
+                  "type": "array",
+                  "items": {"$ref": "#/$defs/agentId"},
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {"type": "null"},
+    {
+      "type": "object",
+      "required": ["access_scope", "current_subgrid"],
+      "properties": {
+        "access_scope": {"const": "personal"},
+        "current_subgrid": {"$ref": "#/$defs/subgrid"}
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["access_scope", "current_subgrid", "adjacent_subgrids"],
+      "properties": {
+        "access_scope": {"const": "personal_adjacent"},
+        "current_subgrid": {"$ref": "#/$defs/subgrid"},
+        "adjacent_subgrids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/subgrid"}
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["access_scope", "subgrids"],
+      "properties": {
+        "access_scope": {"const": "full"},
+        "subgrids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/fullSubgrid"}
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shared-json-io"
+version = "0.1.0"
+description = "Atomic, deterministic JSON and JSON-gzip storage helpers"
+requires-python = ">=3.10"
+dependencies = ["filelock>=3.12,<4"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

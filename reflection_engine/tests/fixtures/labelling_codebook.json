@@ -1,0 +1,1367 @@
+{
+  "schema": "reflection_labelling_codebook.v1",
+  "status": "DRAFT - operator review required before use",
+  "scenario": "Synthetic flood scenario",
+  "level_semantics": {
+    "positive": "high, present or more of the neutrally named concept",
+    "negative": "low, absent or less of the neutrally named concept",
+    "mixed": "moderate, nominal (no order), uncertain or both"
+  },
+  "categories": [
+    {
+      "category_key": "warning_trust",
+      "label": "Trust in Official Warnings",
+      "definition": "How far the agent trusts official warnings and authorities' preparedness.",
+      "origin": "profile",
+      "domain_count": 2
+    },
+    {
+      "category_key": "information_channels",
+      "label": "Information Sources and Channels",
+      "definition": "Where the agent gets disaster information and how it receives or seeks warnings.",
+      "origin": "profile",
+      "domain_count": 7
+    },
+    {
+      "category_key": "confirmation_cues",
+      "label": "Confirmation and Social Cues",
+      "definition": "Need for confirmation, cues from others or visible signs before acting.",
+      "origin": "profile",
+      "domain_count": 3
+    },
+    {
+      "category_key": "risk_perception",
+      "label": "Risk Perception and Expectations",
+      "definition": "Perceived risk, expected warning time and beliefs about protection or evacuation safety.",
+      "origin": "profile",
+      "domain_count": 7
+    },
+    {
+      "category_key": "preparation_priority",
+      "label": "Preparation Priority and Timing",
+      "definition": "How much priority, time and capacity the agent gives to preparing, and when.",
+      "origin": "profile",
+      "domain_count": 5
+    },
+    {
+      "category_key": "preparation_knowledge",
+      "label": "Preparation Knowledge",
+      "definition": "Whether the agent knows how to prepare and secure the home.",
+      "origin": "profile",
+      "domain_count": 2
+    },
+    {
+      "category_key": "supplies_and_plans",
+      "label": "Supplies and Household Plans",
+      "definition": "Emergency plan, kit, stored supplies and related worry.",
+      "origin": "profile",
+      "domain_count": 6
+    },
+    {
+      "category_key": "finances",
+      "label": "Finances and Insurance",
+      "definition": "Money, income, affordability, insurance and housing costs.",
+      "origin": "profile",
+      "domain_count": 5
+    },
+    {
+      "category_key": "transport",
+      "label": "Vehicle and Transport",
+      "definition": "Access to a vehicle, evacuation transport and mobility assistance needs.",
+      "origin": "profile",
+      "domain_count": 3
+    },
+    {
+      "category_key": "evacuation_plans",
+      "label": "Evacuation Plans and Appraisal",
+      "definition": "Destination, confidence, expected cost and expected need for help when evacuating.",
+      "origin": "profile",
+      "domain_count": 4
+    },
+    {
+      "category_key": "route_knowledge",
+      "label": "Local Route Knowledge",
+      "definition": "Familiarity with local roads and prior use of road-closure information.",
+      "origin": "profile",
+      "domain_count": 2
+    },
+    {
+      "category_key": "past_experience",
+      "label": "Past Disaster Experience",
+      "definition": "Previous floods and recent severe-weather disruption, damage or service loss.",
+      "origin": "profile",
+      "domain_count": 5
+    },
+    {
+      "category_key": "care_responsibilities",
+      "label": "Household and Care Responsibilities",
+      "definition": "Dependants, pets, household composition, caring duties and health conditions.",
+      "origin": "profile",
+      "domain_count": 6
+    },
+    {
+      "category_key": "helping_others",
+      "label": "Helping Others",
+      "definition": "Willingness and habits of helping other people or households.",
+      "origin": "profile",
+      "domain_count": 3
+    },
+    {
+      "category_key": "social_ties",
+      "label": "Social Ties and Support",
+      "definition": "Local connections, expected support, community involvement and risk conversations.",
+      "origin": "profile",
+      "domain_count": 6
+    },
+    {
+      "category_key": "decision_temperament",
+      "label": "Decision Style and Temperament",
+      "definition": "Decision style, risk-taking, impulsivity, anxiety, organisation and openness.",
+      "origin": "profile",
+      "domain_count": 7
+    },
+    {
+      "category_key": "home_attachment",
+      "label": "Home and Belongings",
+      "definition": "Importance of protecting the home and the dwelling itself.",
+      "origin": "profile",
+      "domain_count": 3
+    },
+    {
+      "category_key": "demographics",
+      "label": "Demographics",
+      "definition": "Age, sex, occupation, employment, education, language, birthplace and marital status.",
+      "origin": "profile",
+      "domain_count": 8
+    },
+    {
+      "category_key": "hazard_conditions",
+      "label": "Current Hazard Conditions",
+      "definition": "The agent's reading of current or forecast hazard: water levels, rain, visible flooding.",
+      "origin": "scenario",
+      "domain_count": 0
+    },
+    {
+      "category_key": "current_road_conditions",
+      "label": "Current Road Conditions",
+      "definition": "The agent's reading of current road access: closures, flooding, congestion, isolation risk.",
+      "origin": "scenario",
+      "domain_count": 0
+    },
+    {
+      "category_key": "warnings_received",
+      "label": "Warnings and Instructions Received",
+      "definition": "Official warnings, instructions, preparedness messages or reported changes in local status.",
+      "origin": "scenario",
+      "domain_count": 0
+    },
+    {
+      "category_key": "reports_from_others",
+      "label": "Reports and Actions of Others",
+      "definition": "What other agents report, request or are seen doing.",
+      "origin": "scenario",
+      "domain_count": 0
+    },
+    {
+      "category_key": "services_and_supplies_now",
+      "label": "Current Services and Supplies",
+      "definition": "The agent's reading of current service disruption or supply availability.",
+      "origin": "scenario",
+      "domain_count": 0
+    },
+    {
+      "category_key": "system_local_status",
+      "label": "Local Status Cited (System)",
+      "definition": "The agent cited the ABM local status. Presence only; the state value is not used.",
+      "origin": "surroundings",
+      "domain_count": 0
+    },
+    {
+      "category_key": "system_network_contact",
+      "label": "Network Contact Cited (System)",
+      "definition": "The agent cited a network contact element. Presence only.",
+      "origin": "surroundings",
+      "domain_count": 0
+    }
+  ],
+  "profile_domains": [
+    {
+      "domain": "affected by weather road closures or damage (past 2 years)",
+      "codebook_key": "profile.affected_by_weather_road_closures_or_damage_past_2_years",
+      "category_key": "past_experience",
+      "neutral_label": "affected by weather road closures or damage (past 2 years)",
+      "cited_in_source_run": 17,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "age",
+      "codebook_key": "profile.age",
+      "category_key": "demographics",
+      "neutral_label": "age",
+      "cited_in_source_run": 0,
+      "level_rule": "numeric_bins",
+      "numeric_bins": {
+        "low_max": 39,
+        "high_min": 65,
+        "unit": "years",
+        "review": "positive means older; level carries little meaning for this domain"
+      }
+    },
+    {
+      "domain": "belief that evacuating would keep household safe",
+      "codebook_key": "profile.belief_that_evacuating_would_keep_household_safe",
+      "category_key": "risk_perception",
+      "neutral_label": "belief that evacuating would keep household safe",
+      "cited_in_source_run": 25,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "believes local disaster risk is low",
+      "codebook_key": "profile.believes_local_disaster_risk_is_low",
+      "category_key": "risk_perception",
+      "neutral_label": "perceived local disaster risk",
+      "cited_in_source_run": 8,
+      "level_rule": "yes_no_inverted",
+      "level_map": {
+        "Yes": "negative",
+        "No": "positive"
+      }
+    },
+    {
+      "domain": "believes there will be time to prepare when disaster approaches",
+      "codebook_key": "profile.believes_there_will_be_time_to_prepare_when_disaster_approaches",
+      "category_key": "risk_perception",
+      "neutral_label": "believes there will be time to prepare when disaster approaches",
+      "cited_in_source_run": 26,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "believes they understand local disaster risks",
+      "codebook_key": "profile.believes_they_understand_local_disaster_risks",
+      "category_key": "risk_perception",
+      "neutral_label": "believes they understand local disaster risks",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "cannot afford emergency preparation",
+      "codebook_key": "profile.cannot_afford_emergency_preparation",
+      "category_key": "finances",
+      "neutral_label": "affordability of emergency preparation",
+      "cited_in_source_run": 17,
+      "level_rule": "yes_no_inverted",
+      "level_map": {
+        "Yes": "negative",
+        "No": "positive"
+      }
+    },
+    {
+      "domain": "comfort acting on incomplete information",
+      "codebook_key": "profile.comfort_acting_on_incomplete_information",
+      "category_key": "decision_temperament",
+      "neutral_label": "comfort acting on incomplete information",
+      "cited_in_source_run": 12,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "concern that local roads will soon be cut off",
+      "codebook_key": "profile.concern_that_local_roads_will_soon_be_cut_off",
+      "category_key": "risk_perception",
+      "neutral_label": "concern that local roads will soon be cut off",
+      "cited_in_source_run": 65,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "confidence in ability to evacuate",
+      "codebook_key": "profile.confidence_in_ability_to_evacuate",
+      "category_key": "evacuation_plans",
+      "neutral_label": "confidence in ability to evacuate",
+      "cited_in_source_run": 18,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "confidence that flood defences protect the home",
+      "codebook_key": "profile.confidence_that_flood_defences_protect_the_home",
+      "category_key": "risk_perception",
+      "neutral_label": "confidence that flood defences protect the home",
+      "cited_in_source_run": 19,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "cooperativeness and consideration for others",
+      "codebook_key": "profile.cooperativeness_and_consideration_for_others",
+      "category_key": "helping_others",
+      "neutral_label": "cooperativeness and consideration for others",
+      "cited_in_source_run": 47,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "country of birth",
+      "codebook_key": "profile.country_of_birth",
+      "category_key": "demographics",
+      "neutral_label": "country of birth",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "Australia": "mixed",
+        "Vietnam": "mixed"
+      }
+    },
+    {
+      "domain": "days of emergency food and water at home",
+      "codebook_key": "profile.days_of_emergency_food_and_water_at_home",
+      "category_key": "supplies_and_plans",
+      "neutral_label": "days of emergency food and water at home",
+      "cited_in_source_run": 89,
+      "level_rule": "numeric_bins",
+      "numeric_bins": {
+        "low_max": 3,
+        "high_min": 7,
+        "unit": "days",
+        "review": "bin edges are a draft"
+      }
+    },
+    {
+      "domain": "decision-making style",
+      "codebook_key": "profile.decision_making_style",
+      "category_key": "decision_temperament",
+      "neutral_label": "decision-making style",
+      "cited_in_source_run": 6,
+      "level_rule": "nominal",
+      "level_map": {
+        "Deliberative": "mixed",
+        "Intuitive": "mixed",
+        "Mixed": "mixed"
+      }
+    },
+    {
+      "domain": "dependants needing care at home",
+      "codebook_key": "profile.dependants_needing_care_at_home",
+      "category_key": "care_responsibilities",
+      "neutral_label": "dependants needing care at home",
+      "cited_in_source_run": 11,
+      "level_rule": "explicit",
+      "level_map": {
+        "None needed": "negative",
+        "Young children": "positive",
+        "Adult requiring assistance": "positive",
+        "Young children and adult requiring assistance": "positive"
+      }
+    },
+    {
+      "domain": "disaster preparation is not a current priority",
+      "codebook_key": "profile.disaster_preparation_is_not_a_current_priority",
+      "category_key": "preparation_priority",
+      "neutral_label": "priority given to disaster preparation",
+      "cited_in_source_run": 44,
+      "level_rule": "yes_no_inverted",
+      "level_map": {
+        "Yes": "negative",
+        "No": "positive"
+      }
+    },
+    {
+      "domain": "disrupted by severe weather (past 2 years)",
+      "codebook_key": "profile.disrupted_by_severe_weather_past_2_years",
+      "category_key": "past_experience",
+      "neutral_label": "disrupted by severe weather (past 2 years)",
+      "cited_in_source_run": 12,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "does not know how to prepare for disasters",
+      "codebook_key": "profile.does_not_know_how_to_prepare_for_disasters",
+      "category_key": "preparation_knowledge",
+      "neutral_label": "knowledge of how to prepare for disasters",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no_inverted",
+      "level_map": {
+        "Yes": "negative",
+        "No": "positive"
+      }
+    },
+    {
+      "domain": "dwelling type",
+      "codebook_key": "profile.dwelling_type",
+      "category_key": "home_attachment",
+      "neutral_label": "dwelling type",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "Flat/apartment": "mixed",
+        "Separate house": "mixed",
+        "Townhouse/semi-detached": "mixed"
+      }
+    },
+    {
+      "domain": "employment status",
+      "codebook_key": "profile.employment_status",
+      "category_key": "demographics",
+      "neutral_label": "employment status",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "Not in labour force": "mixed",
+        "Unemployed": "mixed",
+        "Worked full time": "mixed",
+        "Worked part time": "mixed"
+      }
+    },
+    {
+      "domain": "expects help from neighbours or friends",
+      "codebook_key": "profile.expects_help_from_neighbours_or_friends",
+      "category_key": "social_ties",
+      "neutral_label": "expects help from neighbours or friends",
+      "cited_in_source_run": 3,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "expects to need emergency services' help",
+      "codebook_key": "profile.expects_to_need_emergency_services_help",
+      "category_key": "evacuation_plans",
+      "neutral_label": "expects to need emergency services' help",
+      "cited_in_source_run": 2,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "familiarity with local roads and alternative routes",
+      "codebook_key": "profile.familiarity_with_local_roads_and_alternative_routes",
+      "category_key": "route_knowledge",
+      "neutral_label": "familiarity with local roads and alternative routes",
+      "cited_in_source_run": 35,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "gave unpaid care to someone ill, disabled or elderly (past 2 weeks)",
+      "codebook_key": "profile.gave_unpaid_care_to_someone_ill_disabled_or_elderly_past_2_weeks",
+      "category_key": "care_responsibilities",
+      "neutral_label": "gave unpaid care to someone ill, disabled or elderly (past 2 weeks)",
+      "cited_in_source_run": 1,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "general willingness to take risks",
+      "codebook_key": "profile.general_willingness_to_take_risks",
+      "category_key": "decision_temperament",
+      "neutral_label": "general willingness to take risks",
+      "cited_in_source_run": 14,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "habit of preparing for disasters in advance",
+      "codebook_key": "profile.habit_of_preparing_for_disasters_in_advance",
+      "category_key": "preparation_priority",
+      "neutral_label": "habit of preparing for disasters in advance",
+      "cited_in_source_run": 2,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "has access to a vehicle",
+      "codebook_key": "profile.has_access_to_a_vehicle",
+      "category_key": "transport",
+      "neutral_label": "has access to a vehicle",
+      "cited_in_source_run": 8,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has an emergency contacts list",
+      "codebook_key": "profile.has_an_emergency_contacts_list",
+      "category_key": "supplies_and_plans",
+      "neutral_label": "has an emergency contacts list",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has an emergency kit",
+      "codebook_key": "profile.has_an_emergency_kit",
+      "category_key": "supplies_and_plans",
+      "neutral_label": "has an emergency kit",
+      "cited_in_source_run": 42,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has checked disaster risk maps for home",
+      "codebook_key": "profile.has_checked_disaster_risk_maps_for_home",
+      "category_key": "information_channels",
+      "neutral_label": "has checked disaster risk maps for home",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has discussed local disaster risk with others",
+      "codebook_key": "profile.has_discussed_local_disaster_risk_with_others",
+      "category_key": "social_ties",
+      "neutral_label": "has discussed local disaster risk with others",
+      "cited_in_source_run": 45,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has home or contents insurance",
+      "codebook_key": "profile.has_home_or_contents_insurance",
+      "category_key": "finances",
+      "neutral_label": "has home or contents insurance",
+      "cited_in_source_run": 25,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has searched online for preparation advice",
+      "codebook_key": "profile.has_searched_online_for_preparation_advice",
+      "category_key": "information_channels",
+      "neutral_label": "has searched online for preparation advice",
+      "cited_in_source_run": 1,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has stored important belongings safely",
+      "codebook_key": "profile.has_stored_important_belongings_safely",
+      "category_key": "supplies_and_plans",
+      "neutral_label": "has stored important belongings safely",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has used a local disaster dashboard",
+      "codebook_key": "profile.has_used_a_local_disaster_dashboard",
+      "category_key": "information_channels",
+      "neutral_label": "has used a local disaster dashboard",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "has used road closure information before",
+      "codebook_key": "profile.has_used_road_closure_information_before",
+      "category_key": "route_knowledge",
+      "neutral_label": "has used road closure information before",
+      "cited_in_source_run": 7,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "help needed to move or travel",
+      "codebook_key": "profile.help_needed_to_move_or_travel",
+      "category_key": "transport",
+      "neutral_label": "help needed to move or travel",
+      "cited_in_source_run": 3,
+      "level_rule": "explicit",
+      "level_map": {
+        "No assistance required": "negative",
+        "Mobility equipment": "positive",
+        "Assistance from person": "positive"
+      }
+    },
+    {
+      "domain": "help needed to understand emergency warnings",
+      "codebook_key": "profile.help_needed_to_understand_emergency_warnings",
+      "category_key": "information_channels",
+      "neutral_label": "help needed to understand warnings",
+      "cited_in_source_run": 0,
+      "level_rule": "explicit",
+      "level_map": {
+        "None needed": "negative",
+        "Accessible delivery or personal help": "positive",
+        "Translation needed": "positive"
+      }
+    },
+    {
+      "domain": "highest level of education",
+      "codebook_key": "profile.highest_level_of_education",
+      "category_key": "demographics",
+      "neutral_label": "highest level of education",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "Bachelor or higher": "mixed",
+        "Inadequate, other or not stated": "mixed",
+        "Year 11 or below / no attainment / Cert I-II": "mixed"
+      }
+    },
+    {
+      "domain": "home ownership and housing costs",
+      "codebook_key": "profile.home_ownership_and_housing_costs",
+      "category_key": "finances",
+      "neutral_label": "home ownership and housing costs",
+      "cited_in_source_run": 5,
+      "level_rule": "nominal",
+      "level_map": {
+        "Owned outright": "mixed",
+        "Owned with mortgage, repayments 30% or less of income": "mixed",
+        "Owned with mortgage, repayments more than 30% of income": "mixed",
+        "Renting, rent 30% or less of income": "mixed",
+        "Renting, rent more than 30% of income": "mixed"
+      }
+    },
+    {
+      "domain": "household and family type",
+      "codebook_key": "profile.household_and_family_type",
+      "category_key": "care_responsibilities",
+      "neutral_label": "household and family type",
+      "cited_in_source_run": 1,
+      "level_rule": "nominal",
+      "level_map": {
+        "Couple family with children": "mixed",
+        "Couple family without children": "mixed",
+        "Group household": "mixed",
+        "Lone-person household": "mixed",
+        "One-parent family": "mixed"
+      }
+    },
+    {
+      "domain": "household emergency plan",
+      "codebook_key": "profile.household_emergency_plan",
+      "category_key": "supplies_and_plans",
+      "neutral_label": "household emergency plan",
+      "cited_in_source_run": 3,
+      "level_rule": "explicit",
+      "level_map": {
+        "No plan": "negative",
+        "Plan, not written": "mixed",
+        "Written plan": "positive"
+      }
+    },
+    {
+      "domain": "importance of protecting home and belongings",
+      "codebook_key": "profile.importance_of_protecting_home_and_belongings",
+      "category_key": "home_attachment",
+      "neutral_label": "importance of protecting home and belongings",
+      "cited_in_source_run": 2,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "knows how to turn off power, gas and water",
+      "codebook_key": "profile.knows_how_to_turn_off_power_gas_and_water",
+      "category_key": "preparation_knowledge",
+      "neutral_label": "knows how to turn off power, gas and water",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "knows people in the local area",
+      "codebook_key": "profile.knows_people_in_the_local_area",
+      "category_key": "social_ties",
+      "neutral_label": "knows people in the local area",
+      "cited_in_source_run": 18,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "language spoken at home",
+      "codebook_key": "profile.language_spoken_at_home",
+      "category_key": "demographics",
+      "neutral_label": "language spoken at home",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "English only": "mixed",
+        "Spanish": "mixed",
+        "Vietnamese": "mixed"
+      }
+    },
+    {
+      "domain": "lost local services due to severe weather (past 2 years)",
+      "codebook_key": "profile.lost_local_services_due_to_severe_weather_past_2_years",
+      "category_key": "past_experience",
+      "neutral_label": "lost local services due to severe weather (past 2 years)",
+      "cited_in_source_run": 6,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "marital status",
+      "codebook_key": "profile.marital_status",
+      "category_key": "demographics",
+      "neutral_label": "marital status",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "Married": "mixed",
+        "Never married": "mixed",
+        "Separated": "mixed"
+      }
+    },
+    {
+      "domain": "money available for emergency costs",
+      "codebook_key": "profile.money_available_for_emergency_costs",
+      "category_key": "finances",
+      "neutral_label": "money available for emergency costs",
+      "cited_in_source_run": 56,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "most relied-on source of disaster information",
+      "codebook_key": "profile.most_relied_on_source_of_disaster_information",
+      "category_key": "information_channels",
+      "neutral_label": "most relied-on source of disaster information",
+      "cited_in_source_run": 5,
+      "level_rule": "nominal",
+      "level_map": {
+        "Family": "mixed",
+        "Friends": "mixed",
+        "Neighbour": "mixed",
+        "No dominant source": "mixed",
+        "Public institutions": "mixed"
+      }
+    },
+    {
+      "domain": "need for confirmation from trusted people before acting",
+      "codebook_key": "profile.need_for_confirmation_from_trusted_people_before_acting",
+      "category_key": "confirmation_cues",
+      "neutral_label": "need for confirmation from trusted people before acting",
+      "cited_in_source_run": 32,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "number of bedrooms",
+      "codebook_key": "profile.number_of_bedrooms",
+      "category_key": "home_attachment",
+      "neutral_label": "number of bedrooms",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "0": "mixed",
+        "2": "mixed",
+        "3": "mixed",
+        "4": "mixed"
+      }
+    },
+    {
+      "domain": "number of long-term health conditions",
+      "codebook_key": "profile.number_of_long_term_health_conditions",
+      "category_key": "care_responsibilities",
+      "neutral_label": "number of long-term health conditions",
+      "cited_in_source_run": 1,
+      "level_rule": "explicit",
+      "level_map": {
+        "0": "negative",
+        "Zero": "negative",
+        "1": "mixed",
+        "One": "mixed",
+        "2": "positive",
+        "Two": "positive",
+        "3": "positive",
+        "Not stated": "mixed"
+      }
+    },
+    {
+      "domain": "occupation",
+      "codebook_key": "profile.occupation",
+      "category_key": "demographics",
+      "neutral_label": "occupation",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "Community or personal service": "mixed",
+        "Machinery operator or driver": "mixed",
+        "Manager": "mixed",
+        "Not applicable (not employed)": "mixed",
+        "Professional": "mixed",
+        "Technician or trade": "mixed"
+      }
+    },
+    {
+      "domain": "openness to new ideas and experiences",
+      "codebook_key": "profile.openness_to_new_ideas_and_experiences",
+      "category_key": "decision_temperament",
+      "neutral_label": "openness to new ideas and experiences",
+      "cited_in_source_run": 0,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "organisation and self-discipline",
+      "codebook_key": "profile.organisation_and_self_discipline",
+      "category_key": "decision_temperament",
+      "neutral_label": "organisation and self-discipline",
+      "cited_in_source_run": 3,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "perceived cost and hassle of evacuating",
+      "codebook_key": "profile.perceived_cost_and_hassle_of_evacuating",
+      "category_key": "evacuation_plans",
+      "neutral_label": "perceived cost and hassle of evacuating",
+      "cited_in_source_run": 9,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "perceived flood risk to own household",
+      "codebook_key": "profile.perceived_flood_risk_to_own_household",
+      "category_key": "risk_perception",
+      "neutral_label": "perceived flood risk to own household",
+      "cited_in_source_run": 15,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "pets and pet evacuation plan",
+      "codebook_key": "profile.pets_and_pet_evacuation_plan",
+      "category_key": "care_responsibilities",
+      "neutral_label": "pet evacuation readiness",
+      "cited_in_source_run": 2,
+      "level_rule": "explicit",
+      "level_map": {
+        "Pets with plan": "positive",
+        "Pets without plan": "negative",
+        "No pets": "mixed"
+      }
+    },
+    {
+      "domain": "planned place to go if evacuating",
+      "codebook_key": "profile.planned_place_to_go_if_evacuating",
+      "category_key": "evacuation_plans",
+      "neutral_label": "evacuation destination arranged",
+      "cited_in_source_run": 4,
+      "level_rule": "explicit",
+      "level_map": {
+        "Not arranged": "negative",
+        "Family or friend": "positive",
+        "Evacuation centre": "positive",
+        "Commercial or private accommodation": "positive"
+      }
+    },
+    {
+      "domain": "planned transport for evacuating",
+      "codebook_key": "profile.planned_transport_for_evacuating",
+      "category_key": "transport",
+      "neutral_label": "independence of evacuation transport",
+      "cited_in_source_run": 8,
+      "level_rule": "explicit",
+      "level_map": {
+        "Own vehicle available": "positive",
+        "Shared household vehicle": "mixed",
+        "Lift arranged": "negative"
+      }
+    },
+    {
+      "domain": "previous flood experience",
+      "codebook_key": "profile.previous_flood_experience",
+      "category_key": "past_experience",
+      "neutral_label": "previous flood experience",
+      "cited_in_source_run": 35,
+      "level_rule": "explicit",
+      "level_map": {
+        "No direct experience": "negative",
+        "Flood nearby, no personal loss": "mixed",
+        "Lost property in a past flood": "positive",
+        "Previously evacuated": "positive"
+      }
+    },
+    {
+      "domain": "property damaged by severe weather (past 2 years)",
+      "codebook_key": "profile.property_damaged_by_severe_weather_past_2_years",
+      "category_key": "past_experience",
+      "neutral_label": "property damaged by severe weather (past 2 years)",
+      "cited_in_source_run": 40,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "provided unpaid childcare (past 2 weeks)",
+      "codebook_key": "profile.provided_unpaid_childcare_past_2_weeks",
+      "category_key": "care_responsibilities",
+      "neutral_label": "provided unpaid childcare (past 2 weeks)",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "registered for emergency alerts",
+      "codebook_key": "profile.registered_for_emergency_alerts",
+      "category_key": "information_channels",
+      "neutral_label": "registered for emergency alerts",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "regularly takes part in community activities",
+      "codebook_key": "profile.regularly_takes_part_in_community_activities",
+      "category_key": "social_ties",
+      "neutral_label": "regularly takes part in community activities",
+      "cited_in_source_run": 5,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "reliance on seeing flood signs before acting",
+      "codebook_key": "profile.reliance_on_seeing_flood_signs_before_acting",
+      "category_key": "confirmation_cues",
+      "neutral_label": "reliance on seeing flood signs before acting",
+      "cited_in_source_run": 37,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "sex",
+      "codebook_key": "profile.sex",
+      "category_key": "demographics",
+      "neutral_label": "sex",
+      "cited_in_source_run": 0,
+      "level_rule": "nominal",
+      "level_map": {
+        "Female": "mixed",
+        "Male": "mixed"
+      }
+    },
+    {
+      "domain": "sociability and outgoingness",
+      "codebook_key": "profile.sociability_and_outgoingness",
+      "category_key": "social_ties",
+      "neutral_label": "sociability and outgoingness",
+      "cited_in_source_run": 69,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "tendency to act on impulse",
+      "codebook_key": "profile.tendency_to_act_on_impulse",
+      "category_key": "decision_temperament",
+      "neutral_label": "tendency to act on impulse",
+      "cited_in_source_run": 0,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "tendency to feel anxious or stressed",
+      "codebook_key": "profile.tendency_to_feel_anxious_or_stressed",
+      "category_key": "decision_temperament",
+      "neutral_label": "tendency to feel anxious or stressed",
+      "cited_in_source_run": 0,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "tendency to follow what others do",
+      "codebook_key": "profile.tendency_to_follow_what_others_do",
+      "category_key": "confirmation_cues",
+      "neutral_label": "tendency to follow what others do",
+      "cited_in_source_run": 39,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "too busy or overwhelmed to prepare",
+      "codebook_key": "profile.too_busy_or_overwhelmed_to_prepare",
+      "category_key": "preparation_priority",
+      "neutral_label": "time and capacity to prepare",
+      "cited_in_source_run": 3,
+      "level_rule": "yes_no_inverted",
+      "level_map": {
+        "Yes": "negative",
+        "No": "positive"
+      }
+    },
+    {
+      "domain": "trust in official warnings",
+      "codebook_key": "profile.trust_in_official_warnings",
+      "category_key": "warning_trust",
+      "neutral_label": "trust in official warnings",
+      "cited_in_source_run": 39,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "trusts local council to be prepared for disasters",
+      "codebook_key": "profile.trusts_local_council_to_be_prepared_for_disasters",
+      "category_key": "warning_trust",
+      "neutral_label": "trusts local council to be prepared for disasters",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "volunteered with an organisation (past 12 months)",
+      "codebook_key": "profile.volunteered_with_an_organisation_past_12_months",
+      "category_key": "helping_others",
+      "neutral_label": "volunteered with an organisation (past 12 months)",
+      "cited_in_source_run": 0,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    },
+    {
+      "domain": "ways of receiving emergency warnings",
+      "codebook_key": "profile.ways_of_receiving_emergency_warnings",
+      "category_key": "information_channels",
+      "neutral_label": "breadth of warning channels",
+      "cited_in_source_run": 0,
+      "level_rule": "explicit",
+      "level_map": {
+        "Multiple channels": "positive",
+        "Broadcast only": "mixed",
+        "Digital only": "mixed",
+        "Social contacts only": "mixed",
+        "Limited/no access": "negative"
+      }
+    },
+    {
+      "domain": "weekly household income",
+      "codebook_key": "profile.weekly_household_income",
+      "category_key": "finances",
+      "neutral_label": "weekly household income",
+      "cited_in_source_run": 2,
+      "level_rule": "numeric_bins",
+      "numeric_bins": {
+        "low_max": 999,
+        "high_min": 2000,
+        "unit": "AUD/week",
+        "review": "bin edges are a draft"
+      }
+    },
+    {
+      "domain": "where trusted contacts live",
+      "codebook_key": "profile.where_trusted_contacts_live",
+      "category_key": "social_ties",
+      "neutral_label": "trusted contacts nearby",
+      "cited_in_source_run": 7,
+      "level_rule": "explicit",
+      "level_map": {
+        "Trusted contact in neighbourhood": "positive",
+        "Outside neighbourhood only": "mixed",
+        "No trusted contacts": "negative"
+      }
+    },
+    {
+      "domain": "willingness to help other households",
+      "codebook_key": "profile.willingness_to_help_other_households",
+      "category_key": "helping_others",
+      "neutral_label": "willingness to help other households",
+      "cited_in_source_run": 106,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "worry about running out of essential supplies",
+      "codebook_key": "profile.worry_about_running_out_of_essential_supplies",
+      "category_key": "supplies_and_plans",
+      "neutral_label": "worry about running out of essential supplies",
+      "cited_in_source_run": 56,
+      "level_rule": "low_moderate_high",
+      "level_map": {
+        "Low": "negative",
+        "Moderate": "mixed",
+        "High": "positive"
+      }
+    },
+    {
+      "domain": "would leave preparation to the last minute",
+      "codebook_key": "profile.would_leave_preparation_to_the_last_minute",
+      "category_key": "preparation_priority",
+      "neutral_label": "preparing ahead rather than at the last minute",
+      "cited_in_source_run": 2,
+      "level_rule": "yes_no_inverted",
+      "level_map": {
+        "Yes": "negative",
+        "No": "positive"
+      }
+    },
+    {
+      "domain": "would wait for disaster details before preparing",
+      "codebook_key": "profile.would_wait_for_disaster_details_before_preparing",
+      "category_key": "preparation_priority",
+      "neutral_label": "would wait for disaster details before preparing",
+      "cited_in_source_run": 14,
+      "level_rule": "yes_no",
+      "level_map": {
+        "Yes": "positive",
+        "No": "negative"
+      }
+    }
+  ],
+  "scenario_codes": [
+    {
+      "codebook_key": "scenario.water_levels",
+      "label": "water or creek levels",
+      "category_key": "hazard_conditions"
+    },
+    {
+      "codebook_key": "scenario.rainfall_forecast",
+      "label": "rainfall or weather forecast",
+      "category_key": "hazard_conditions"
+    },
+    {
+      "codebook_key": "scenario.flooding_observed",
+      "label": "flooding seen or reported nearby",
+      "category_key": "hazard_conditions"
+    },
+    {
+      "codebook_key": "scenario.road_closure_or_flooding",
+      "label": "road closed or flooded",
+      "category_key": "current_road_conditions"
+    },
+    {
+      "codebook_key": "scenario.traffic_congestion",
+      "label": "traffic congestion",
+      "category_key": "current_road_conditions"
+    },
+    {
+      "codebook_key": "scenario.isolation_risk",
+      "label": "risk of being cut off",
+      "category_key": "current_road_conditions"
+    },
+    {
+      "codebook_key": "scenario.official_warning",
+      "label": "official warning received",
+      "category_key": "warnings_received"
+    },
+    {
+      "codebook_key": "scenario.evacuation_instruction",
+      "label": "evacuation instruction received",
+      "category_key": "warnings_received"
+    },
+    {
+      "codebook_key": "scenario.preparedness_message",
+      "label": "preparedness advice received",
+      "category_key": "warnings_received"
+    },
+    {
+      "codebook_key": "scenario.local_status_change",
+      "label": "change in local status reported or noticed",
+      "category_key": "warnings_received"
+    },
+    {
+      "codebook_key": "scenario.peer_report",
+      "label": "report or message from another person",
+      "category_key": "reports_from_others"
+    },
+    {
+      "codebook_key": "scenario.others_actions",
+      "label": "what others are doing",
+      "category_key": "reports_from_others"
+    },
+    {
+      "codebook_key": "scenario.help_request",
+      "label": "request for help from others",
+      "category_key": "reports_from_others"
+    },
+    {
+      "codebook_key": "scenario.service_disruption",
+      "label": "services disrupted",
+      "category_key": "services_and_supplies_now"
+    },
+    {
+      "codebook_key": "scenario.supply_availability",
+      "label": "supplies available or running short",
+      "category_key": "services_and_supplies_now"
+    }
+  ],
+  "surroundings": [
+    {
+      "source": "ABM",
+      "path_pattern": "ABM.current_subgrid[*]",
+      "attribute": "subgrid_colour",
+      "codebook_key": "surr.abm.subgrid_colour",
+      "category_key": "system_local_status",
+      "label": "local status cited",
+      "level": "positive"
+    },
+    {
+      "source": "network",
+      "path_pattern": "network.connected_element[*]",
+      "attribute": null,
+      "codebook_key": "surr.network.connected_element",
+      "category_key": "system_network_contact",
+      "label": "network contact cited",
+      "level": "positive"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "network_prompt_snapshot.v1.schema.json",
+  "title": "Outgoing Network Prompt Snapshot",
+  "type": "object",
+  "required": ["connected_elements"],
+  "properties": {
+    "connected_elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "attributes"],
+        "properties": {
+          "id": {"type": ["string", "integer"]},
+          "attributes": {
+            "type": "object",
+            "required": ["narrative"],
+            "properties": {
+              "narrative": {"type": "string"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

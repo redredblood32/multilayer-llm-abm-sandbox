@@ -1,0 +1,78 @@
+{
+  "schema_version": "simulation_reflection_decision.v2",
+  "contract_revision": "sha256:aaf909440546f97b4c9172cd369e00185398a6912997eb7725a5da4b1e85adb6",
+  "run_id": "contract-test",
+  "agent": {
+    "agent_id": "agent-4",
+    "agent_type": "household",
+    "profile_fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "pathway_package_fingerprint": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "decision": {
+    "decision_context_id": "ctx_dp3_tick1_cccccccccccccccccccccccccccccccc",
+    "decision_context_basis_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "decision_point": 3,
+    "tick": 1,
+    "snapshot_fingerprint": "fbdd4078e1910f6e72c49c7fb858db2c4b0775e58c86d28ea728d08b4e8bdfba",
+    "snapshot_identity": {
+      "ABM": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "network": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "memory_view": [],
+    "memory_events": [],
+    "surroundings": [],
+    "tasks": [
+      {
+        "task_id": "T1",
+        "task_ordinal": 1,
+        "answer_slot_id": "slot_2694616b7db4f92678228905",
+        "answer_slot_basis": {
+          "algorithm": "answer_slot.v1",
+          "authored_item_id": "A1",
+          "authored_text_sha256": "771fa902990c6b207ce5a0ef240a874f7674f4a725aa1baac4396574fa42590b",
+          "basis_sha256": "2694616b7db4f92678228905a533fc7ed426e5b29c5df7221993c1ac121d80ea",
+          "source_occurrence": 1,
+          "authored_subitem_ordinal": 1,
+          "kind": "question"
+        },
+        "outcome_contract": {
+          "mode": "catalogue",
+          "options": [
+            {
+              "key": "EVACUATE",
+              "label": "Evacuate"
+            },
+            {
+              "key": "WAIT",
+              "label": "Wait"
+            }
+          ]
+        },
+        "outcome_contract_sha256": "7e4aceb5790a17ed4c50509123be045b70d72692702eca54a60528e1868d278a",
+        "kind": "question",
+        "title": "Evacuation choice",
+        "instruction": "Choose whether to evacuate.",
+        "status": "completed",
+        "answer": {
+          "key": "EVACUATE",
+          "label": "Evacuate",
+          "raw": "I will evacuate."
+        },
+        "answer_ledger": [],
+        "profile_fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "profile_facts": [],
+        "pathway_package_fingerprint": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "pathways": [],
+        "responder": {
+          "story": "I will evacuate.",
+          "evidence_chain": [],
+          "reasoning_steps": []
+        }
+      }
+    ]
+  },
+  "context_rows": {
+    "grid_state_table": [],
+    "agent_placement_table": []
+  }
+}

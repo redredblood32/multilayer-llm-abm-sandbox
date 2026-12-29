@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the version of Multilayer LLM–ABM Sandbox you used and link to its GitHub release."
+title: "Multilayer LLM–ABM Sandbox"
+authors:
+  - family-names: "Mashhady"
+    given-names: "Arian"
+    orcid: "https://orcid.org/0009-0003-3248-3131"
+    affiliation: "Queensland University of Technology"
+repository-code: "https://github.com/redredblood32/multilayer-llm-abm-sandbox"
+abstract: >-
+  Multilayer LLM–ABM Sandbox lets researchers build synthetic populations,
+  connect agents in networks and simulate decisions using large language
+  models. Researchers can trace each agent’s choices to the evidence it
+  cites and compare reasons across groups.
+keywords:
+  - "agent-based modelling"
+  - "large language models"
+  - "social simulation"
+  - "synthetic populations"
+  - "decision-making"

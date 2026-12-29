@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="correlations.css"></head>
+<body><main id="view" hidden>
+<header><h1>Label co-occurrence</h1></header>
+<p class="readout" id="coverage"></p>
+<div class="workspace">
+<section class="panel"><div class="panelHead"><h2>Correlation matrix</h2><div class="scale" aria-label="Phi scale, negative pink to positive green">−1 <i></i> +1</div></div>
+<div class="matrixScroll" id="matrixScroll"><table id="matrix" aria-label="Pairwise phi correlations"></table></div>
+<div class="readout" id="readout"></div></section>
+<section class="panel"><div class="panelHead"><h2>Related labels</h2><select id="order" aria-label="Rank correlations"><option value="strength">Strongest first</option><option value="positive">Positive first</option><option value="negative">Negative first</option></select></div>
+<div class="rankControls"><label id="timeLabel">Decision point<select id="time"></select></label><label>Reference label<select id="anchor"></select></label></div>
+<div class="rankScroll"><table class="ranks"><thead><tr><th>Paired label</th><th title="Answers containing both labels">Both</th><th title="Expected overlaps under independence">Expected</th><th>φ</th></tr></thead><tbody id="rankBody"></tbody></table></div></section>
+</div>
+</main><script src="correlations.js"></script></body></html>

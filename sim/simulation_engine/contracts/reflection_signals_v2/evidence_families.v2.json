@@ -1,0 +1,207 @@
+{
+  "schema_version": "reflection_evidence_families.v2",
+  "input_schema_version": "reflection_signals.v2",
+  "families": [
+    {
+      "prefix": "M",
+      "alias_pattern": "^M[1-9][0-9]*$",
+      "catalogue_path": "decision.memory_view",
+      "catalogue_scope": "decision",
+      "canonical_alias_field": "memory_id",
+      "accepted_alias_fields": [
+        "memory_id",
+        "evidence_id",
+        "alias",
+        "id"
+      ],
+      "canonical_content_fields_or_renderer": [
+        "reflection_text",
+        "canonical_text",
+        "content",
+        "summary",
+        "message",
+        "text",
+        "prompt_text"
+      ],
+      "required_identity_fields": [
+        "memory_event_id|summary_id"
+      ],
+      "fingerprint_field_and_inheritance": null,
+      "authority_rule": "preserve typed memory authority",
+      "source_agent_rule": "preserve source_agent_id; owner agent is the identity namespace",
+      "temporal_rule": "derive from typed source decision_point and tick",
+      "carryover_rule": "only answer-specific prior-self records create direct_cross_decision edges",
+      "normalized_family": "memory",
+      "source_type": "typed memory subtype",
+      "typed_output_columns": [
+        "memory_event_id",
+        "memory_summary_id",
+        "memory_event_type",
+        "memory_direction",
+        "memory_status"
+      ],
+      "ui_label": "Memory",
+      "ui_color": "#E3A018",
+      "ui_order": 1,
+      "privacy_classification": "reflection_safe_historical"
+    },
+    {
+      "prefix": "L",
+      "alias_pattern": "^L[1-9][0-9]*$",
+      "catalogue_path": "task.answer_ledger",
+      "catalogue_scope": "task",
+      "canonical_alias_field": "ledger_id",
+      "accepted_alias_fields": [
+        "ledger_id",
+        "ledger_ref",
+        "evidence_id",
+        "alias",
+        "id"
+      ],
+      "canonical_content_fields_or_renderer": [
+        "answer_raw"
+      ],
+      "required_identity_fields": [
+        "source_answer_unit_id",
+        "source_task_id",
+        "source_answer_slot_id"
+      ],
+      "fingerprint_field_and_inheritance": null,
+      "authority_rule": "answer_ledger",
+      "source_agent_rule": "current answer owner",
+      "temporal_rule": "same decision context and earlier task ordinal",
+      "carryover_rule": "explicit use creates a direct_same_decision edge",
+      "normalized_family": "memory",
+      "source_type": "current_decision_answer",
+      "typed_output_columns": [
+        "ledger_source_task_id",
+        "ledger_source_answer_unit_id",
+        "ledger_source_answer_slot_id",
+        "ledger_answer_key",
+        "ledger_answer_raw"
+      ],
+      "ui_label": "Answer ledger",
+      "ui_color": "#D97706",
+      "ui_order": 2,
+      "privacy_classification": "reflection_safe_current_decision"
+    },
+    {
+      "prefix": "V",
+      "alias_pattern": "^V[1-9][0-9]*$",
+      "catalogue_path": "task.profile_facts",
+      "catalogue_scope": "task",
+      "canonical_alias_field": "fact_id",
+      "accepted_alias_fields": [
+        "fact_id",
+        "evidence_id",
+        "alias",
+        "id"
+      ],
+      "canonical_content_fields_or_renderer": [
+        "domain",
+        "value"
+      ],
+      "required_identity_fields": [
+        "domain",
+        "profile_fingerprint"
+      ],
+      "fingerprint_field_and_inheritance": "profile_fingerprint inherited from task or agent",
+      "authority_rule": "agent_profile",
+      "source_agent_rule": "current answer owner",
+      "temporal_rule": "current_profile",
+      "carryover_rule": "none",
+      "normalized_family": "profile",
+      "source_type": "profile_fact",
+      "typed_output_columns": [
+        "profile_domain",
+        "profile_value",
+        "profile_role",
+        "profile_fingerprint"
+      ],
+      "ui_label": "Profile",
+      "ui_color": "#4F46E5",
+      "ui_order": 3,
+      "privacy_classification": "public_profile_only"
+    },
+    {
+      "prefix": "P",
+      "alias_pattern": "^P[1-9][0-9]*$",
+      "catalogue_path": "task.pathways",
+      "catalogue_scope": "task",
+      "canonical_alias_field": "evidence_id",
+      "accepted_alias_fields": [
+        "evidence_id",
+        "pathway_id",
+        "alias",
+        "id"
+      ],
+      "canonical_content_fields_or_renderer": [
+        "mechanism"
+      ],
+      "required_identity_fields": [
+        "pid",
+        "pathway_package_fingerprint"
+      ],
+      "fingerprint_field_and_inheritance": "pathway_package_fingerprint inherited from task or agent",
+      "authority_rule": "validated pathway package",
+      "source_agent_rule": "none",
+      "temporal_rule": "timeless_mechanism",
+      "carryover_rule": "none",
+      "normalized_family": "pathway",
+      "source_type": "behavioral_pathway",
+      "typed_output_columns": [
+        "pathway_pid",
+        "pathway_kind",
+        "pathway_depth",
+        "pathway_label",
+        "pathway_variables",
+        "pathway_mechanism",
+        "pathway_package_fingerprint"
+      ],
+      "ui_label": "Pathway",
+      "ui_color": "#059669",
+      "ui_order": 4,
+      "privacy_classification": "selected_mechanism_only"
+    },
+    {
+      "prefix": "SURR",
+      "alias_pattern": "^SURR[1-9][0-9]*$",
+      "catalogue_path": "decision.surroundings",
+      "catalogue_scope": "decision",
+      "canonical_alias_field": "surrounding_id",
+      "accepted_alias_fields": [
+        "surrounding_id",
+        "evidence_id",
+        "alias",
+        "id"
+      ],
+      "canonical_content_fields_or_renderer": [
+        "source",
+        "path",
+        "value"
+      ],
+      "required_identity_fields": [
+        "source",
+        "path",
+        "snapshot_fingerprint"
+      ],
+      "fingerprint_field_and_inheritance": "snapshot_fingerprint inherited from decision",
+      "authority_rule": "declared snapshot source",
+      "source_agent_rule": "optional observed source agent",
+      "temporal_rule": "current_snapshot",
+      "carryover_rule": "none",
+      "normalized_family": "surroundings",
+      "source_type": "abm_state|network_state|unknown_state",
+      "typed_output_columns": [
+        "surrounding_source",
+        "surrounding_path",
+        "surrounding_value",
+        "snapshot_fingerprint"
+      ],
+      "ui_label": "Surroundings",
+      "ui_color": "#0284C7",
+      "ui_order": 5,
+      "privacy_classification": "frozen_safe_snapshot_value"
+    }
+  ]
+}

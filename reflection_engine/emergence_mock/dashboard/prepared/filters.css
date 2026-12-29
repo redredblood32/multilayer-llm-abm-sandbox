@@ -1,0 +1,48 @@
+.f45,.f45pop{font:14px/1.4 "Source Sans 3",sans-serif;color:#f5f5f5;color-scheme:dark}
+.f45{display:flex;min-width:0;align-items:end;gap:5px}
+.f45 .track{display:grid;grid-template-columns:1.55fr 1.2fr 1fr 1.8fr 1.12fr 1.18fr 1.2fr;gap:10px;overflow-x:auto;flex:1;padding:3px;scrollbar-width:none}
+.f45 .track.short{grid-template-columns:1fr 1.8fr 1.12fr 1.18fr}
+.f45 .field{display:block;min-width:0}
+.f45 .label,.f45pop .label{display:block;font-size:11px;line-height:16px;letter-spacing:.055em;text-transform:uppercase;font-weight:700;color:#aaa;margin-bottom:5px}
+.f45 button,.f45pop :is(button,select,input){font:inherit;color:inherit;background:#090909;border:1px solid #343434;border-radius:2px;margin:0;box-sizing:border-box;cursor:pointer}
+.f45 button{display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;padding:0 11px;width:100%}
+.f45 button span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.f45 .field button:after{content:"";width:6px;height:6px;border:solid #aaa;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+.f45 button.active{border-color:#6987b9;color:#bad2ff}
+.f45 button:hover,.f45pop button:hover{border-color:#777;background:#141414}
+.f45 button:focus-visible,.f45pop :focus-visible{outline:2px solid #8fb7ff;outline-offset:1px}
+.f45 .step{display:none;width:32px;padding:0;justify-content:center;margin-bottom:3px;font-size:21px}
+.f45pop{position:fixed;inset:auto;margin:0;background:#090909;border:1px solid #454545;border-radius:2px;overflow:auto;padding:14px;width:min(340px,calc(100vw - 24px));box-sizing:border-box;overflow-wrap:anywhere}
+.f45pop.tip{pointer-events:none;width:max-content;max-width:min(390px,calc(100vw - 24px));padding:10px 13px}
+.f45pop strong{display:block;font-size:14px}
+.f45pop .value{color:#ccc;margin:4px 0 0;white-space:pre-line}
+.f45pop .choice,.f45pop .criterion{display:flex;align-items:center;gap:10px;padding:8px 4px;cursor:pointer}
+.f45pop .choice:hover{background:#171717}
+.f45pop .criterion{justify-content:space-between;border-bottom:1px solid #282828;padding:10px 0}
+.f45pop input[type=checkbox]{accent-color:#8fb7ff;width:16px;height:16px;flex:none}
+.f45pop select,.f45pop input[type=search]{width:100%;height:36px;padding:0 9px;background:#111}
+.f45pop .label,.f45pop input[type=search]{margin-top:12px}
+.f45pop button{padding:6px 10px}
+.f45pop .add{margin-top:14px;background:#f5f5f5;color:black;font-weight:650}
+.f45pop .add:disabled{background:#181818;color:#888}
+.f45pop .choices{margin-top:6px;max-height:235px;overflow:auto}
+.f45pop .reset{margin-top:10px;color:#ccc}
+@media(max-width:1060px){
+ .f45 .track:not(.short){grid-template-columns:155px 115px 92px 175px 108px 120px 118px}
+ .f45 .step{display:flex}
+}
+@media(max-width:640px){
+ .f45 .track.short{grid-template-columns:92px 175px 108px 120px}
+ .f45 button{height:44px}
+}
+.f45 .f45pop .criterion button{flex:0 0 32px;height:32px;padding:0;justify-content:center}
+.f45 .f45pop .add,.f45 .f45pop .reset{justify-content:center}
+.f45 .f45pop .paging{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.f45 .f45pop .paging button{width:38px;justify-content:center}
+.f45 .f45pop .paging button:disabled{color:#777;cursor:default}
+.f45 .f45pop .any{height:auto;min-height:38px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.f45 .f45pop .any:after{content:"⌄";color:#aaa}
+.f45 .f45pop [hidden]{display:none}
+.f45 .f45pop input[type=search]{cursor:text}
+.f45 .f45pop .reset{margin-top:8px}
+.f45 .f45pop label{color:#eee}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simulation-system-engine"
+version = "0.1.0"
+description = "Standalone Streamlit simulation engine."
+requires-python = ">=3.13"
+dependencies = [
+  "streamlit>=1.63,<2",
+  "ijson>=3.4,<4",
+  "filelock>=3.20,<4",
+  "jsonschema>=4.23,<5",
+  "psutil>=7,<8",
+  "kaleido>=1,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["simulation_engine*"]
+
+[tool.setuptools.package-data]
+simulation_engine = [
+  "element_contract_templates/*.md",
+]

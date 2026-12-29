@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reflection.local/contracts/reflection_signals.v2.schema.json",
+  "title": "Reflection Signals v2 core consumer contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "agents"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "reflection_signals.v2"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract_revision": {
+      "type": "string"
+    },
+    "producer": {
+      "type": "object"
+    },
+    "simulation_context": {
+      "type": "object"
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/agent"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "identity": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "integerLike": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "pattern": "^[+-]?[0-9]+$"
+        }
+      ]
+    },
+    "catalogue": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "responder": {
+      "type": "object",
+      "required": [
+        "evidence_chain",
+        "reasoning_steps"
+      ],
+      "properties": {
+        "story": {
+          "type": "string"
+        },
+        "evidence_chain": {
+          "type": "array"
+        },
+        "reasoning_steps": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    },
+    "answer": {
+      "type": "object",
+      "required": [
+        "key",
+        "raw"
+      ],
+      "properties": {
+        "key": {},
+        "label": {},
+        "raw": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "task_ordinal",
+        "answer_slot_id"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_ordinal": {
+          "$ref": "#/$defs/integerLike"
+        },
+        "answer_slot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string"
+        },
+        "answer": {
+          "$ref": "#/$defs/answer"
+        },
+        "responder": {
+          "$ref": "#/$defs/responder"
+        },
+        "answer_ledger": {
+          "$ref": "#/$defs/catalogue"
+        },
+        "profile_facts": {
+          "$ref": "#/$defs/catalogue"
+        },
+        "pathways": {
+          "$ref": "#/$defs/catalogue"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "answer",
+              "responder"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "decision_context_id",
+        "decision_point",
+        "tick",
+        "tasks"
+      ],
+      "properties": {
+        "decision_context_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_point": {
+          "$ref": "#/$defs/integerLike"
+        },
+        "tick": {
+          "$ref": "#/$defs/integerLike"
+        },
+        "memory_view": {
+          "$ref": "#/$defs/catalogue"
+        },
+        "memory_events": {
+          "$ref": "#/$defs/catalogue"
+        },
+        "surroundings": {
+          "$ref": "#/$defs/catalogue"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "agent_id",
+        "decisions"
+      ],
+      "properties": {
+        "agent_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "agent_type": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

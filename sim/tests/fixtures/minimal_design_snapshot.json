@@ -1,0 +1,314 @@
+{
+ "abm": {
+  "abm_authoring_mode": "manual",
+  "abm_design_locked": false,
+  "decision_points": [],
+  "dp_colors": {},
+  "dp_is_saved": {},
+  "grid_lock": false,
+  "grid_size_selection": [
+   20,
+   20
+  ],
+  "locked_abm_payload": null,
+  "locked_grid_size": null,
+  "locked_simulation_type": "Flooding",
+  "locked_subgrid_size": null,
+  "simulation_type_selection": "Bushfires",
+  "spawn_state": {
+   "initial_positions": {},
+   "layer_drafts": {
+    "1": {
+     "circle_anchor": null,
+     "line_preset": null,
+     "pattern": "uniform",
+     "radius_cells": null,
+     "strength": 0.0
+    },
+    "2": {
+     "circle_anchor": null,
+     "line_preset": null,
+     "pattern": "uniform",
+     "radius_cells": null,
+     "strength": 0.0
+    },
+    "3": {
+     "circle_anchor": null,
+     "line_preset": null,
+     "pattern": "uniform",
+     "radius_cells": null,
+     "strength": 0.0
+    }
+   },
+   "locked": false,
+   "preview_scope": "selected",
+   "required_cell_capacity": 2,
+   "saved_layer_configs": {
+    "1": {
+     "circle_anchor": null,
+     "line_preset": null,
+     "pattern": "uniform",
+     "radius_cells": null,
+     "strength": 0.0
+    },
+    "2": {
+     "circle_anchor": null,
+     "line_preset": null,
+     "pattern": "uniform",
+     "radius_cells": null,
+     "strength": 0.0
+    },
+    "3": {
+     "circle_anchor": null,
+     "line_preset": null,
+     "pattern": "uniform",
+     "radius_cells": null,
+     "strength": 0.0
+    }
+   },
+   "schema_version": 2,
+   "seed": 0,
+   "selected_layer_id": 1,
+   "shape_agent_ids_by_layer": {
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "shape_cells_by_layer": {
+    "1": [],
+    "2": [],
+    "3": []
+   }
+  },
+  "spread_state": {
+   "spread_abm_crawl_colors_ordered": [],
+   "spread_abm_crawl_colors_widget": [],
+   "spread_abm_gif_dpi": null,
+   "spread_abm_gif_fps": null,
+   "spread_abm_grid_cache": [],
+   "spread_abm_module_params": {},
+   "spread_abm_preview_decision_point": null,
+   "spread_abm_seed_state": {},
+   "spread_abm_seed_value": null,
+   "spread_abm_selected_state": null,
+   "spread_abm_selected_subgrid": null,
+   "spread_abm_transition_delays": {},
+   "spread_abm_transition_probabilities": {},
+   "spread_abm_transition_thresholds": {}
+  }
+ },
+ "exposure": {
+  "exposure_locked": false,
+  "exposure_locked_payload": null,
+  "exposure_policy_selections": {},
+  "exposure_source_signature": null
+ },
+ "lifecycle": {
+  "lifecycle_locked": false,
+  "lifecycle_locked_payload": null,
+  "lifecycle_rule_rows": [],
+  "lifecycle_rule_source_signature": []
+ },
+ "llm_configuration": {
+  "agent": {
+   "decomposition": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 90000,
+     "min_p": 0.0,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "medium",
+     "repetition_penalty": 1.0,
+     "temperature": 0.1,
+     "top_k": 20,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   },
+   "responder": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 90000,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "xhigh",
+     "temperature": 0.7,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   },
+   "summary": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 90000,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "medium",
+     "temperature": 0.1,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   },
+   "task_planner": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 90000,
+     "min_p": 0.0,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "medium",
+     "repetition_penalty": 1.0,
+     "temperature": 0.1,
+     "top_k": 20,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   },
+   "tool_execution": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 80000,
+     "min_p": 0.0,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "medium",
+     "repetition_penalty": 1.0,
+     "temperature": 1.0,
+     "top_k": 20,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   },
+   "tool_planner": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 80000,
+     "min_p": 0.0,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "medium",
+     "repetition_penalty": 1.0,
+     "temperature": 0.1,
+     "top_k": 20,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   }
+  },
+  "all_locked": true,
+  "generator": {
+   "planner": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 90000,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "medium",
+     "temperature": 0.0,
+     "top_p": 1.0
+    },
+    "timeout": 300
+   },
+   "responder": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 90000,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "xhigh",
+     "temperature": 0.0,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   },
+   "tool": {
+    "api_key_status": "available",
+    "concurrent_requests": 1,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "openrouter",
+    "request_kwargs": {
+     "frequency_penalty": 0.0,
+     "max_tokens": 80000,
+     "min_p": 0.0,
+     "presence_penalty": 0.0,
+     "reasoning_effort": "medium",
+     "repetition_penalty": 1.0,
+     "temperature": 0.0,
+     "top_k": 20,
+     "top_p": 0.95
+    },
+    "timeout": 300
+   }
+  },
+  "schema_version": "simulation_engine_llm_configuration.v2"
+ },
+ "simulation_loop": {
+  "conditional_execution_rows": [],
+  "locked_conditional_execution": {
+   "flows": []
+  },
+  "locked_decision_point_hooks": {},
+  "locked_execution_plan": null,
+  "sim_loop_locked": false,
+  "sim_loop_ordered_tags": []
+ },
+ "source_run_id": "example-design",
+ "status": "draft",
+ "topology": {
+  "agent_descriptors": {},
+  "cluster_hub_positions_by_layer": {},
+  "collapsed_by_layer": {},
+  "element_import_context": {},
+  "generator_descriptors": {},
+  "layers": [
+   {
+    "cluster_form": {},
+    "cluster_membership": {},
+    "edge_metadata": {},
+    "edges": [],
+    "layer_id": 1,
+    "layer_key": "Citizen",
+    "layer_kind": "isolated_import",
+    "layer_label": "Layer Citizen",
+    "layer_meta": {
+     "import_cluster_radius": 1.7999999999999998,
+     "import_coordinate_system": "plotly",
+     "import_layout_mode": "adaptive_cluster_rings",
+     "import_position_policy": "toolbox_default_override",
+     "source_system": "network_engine_reimagined"
+    },
+    "node_form": {},
+    "nodes": []
+   }
+  ],
+  "network_locked": false
+ },
+ "ui_context": {
+  "active_layer_idx": null
+ }
+}

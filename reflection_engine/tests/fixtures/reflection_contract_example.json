@@ -1,0 +1,285 @@
+{
+  "schema_version": "reflection_signals.v2",
+  "run_id": "example-answer-level-run",
+  "contract_revision": "sha256:549da7d4a62c0d00bdaf41a50669ce539ff3cec04fef98838ec7ab4a7d50ef40",
+  "producer": {
+    "system": "simulation_engine",
+    "schema_version": "simulation_reflection_collector.v2"
+  },
+  "simulation_context": {
+    "grid_state_table": [
+      {
+        "agent_id": "agent-4",
+        "decision_context_id": "ctx_dp3_tick1_ea40168147120ac4ed60eae7e807d862",
+        "decision_point": 3,
+        "tick": 1,
+        "active_step": 1,
+        "subgrid": "north",
+        "cell_state": "restricted"
+      }
+    ],
+    "agent_placement_table": [
+      {
+        "agent_id": "agent-4",
+        "decision_context_id": "ctx_dp3_tick1_ea40168147120ac4ed60eae7e807d862",
+        "decision_point": 3,
+        "tick": 1,
+        "active_step": 1,
+        "subgrid": "north",
+        "x": 4,
+        "y": 7,
+        "cell_state": "restricted"
+      }
+    ],
+    "simulation_tool_call_table": [
+      {
+        "agent_id": "agent-4",
+        "decision_context_id": "ctx_dp3_tick1_ea40168147120ac4ed60eae7e807d862",
+        "decision_point": 3,
+        "tick": 1,
+        "active_step": 1,
+        "step_id": "agent_cycle",
+        "tool_call_id": "ctx_dp3_tick1_ea40168147120ac4ed60eae7e807d862::tool=1::result=1::receiver=d7b834529a7c",
+        "tool_id": 1,
+        "result_ordinal": 1,
+        "allowed": true,
+        "reason": "allowed",
+        "receiver_id": "shelter-1",
+        "element_type": "message",
+        "narrative": "Evacuation notice",
+        "content": [
+          "I am evacuating."
+        ]
+      }
+    ],
+    "group_action_table": []
+  },
+  "agents": [
+    {
+      "agent_id": "agent-4",
+      "agent_type": "household",
+      "profile_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+      "pathway_package_fingerprint": "2222222222222222222222222222222222222222222222222222222222222222",
+      "decisions": [
+        {
+          "decision_context_id": "ctx_dp3_tick1_ea40168147120ac4ed60eae7e807d862",
+          "decision_context_basis_sha256": "ea40168147120ac4ed60eae7e807d862af0717504b766d8447f05fb6c6bb335a",
+          "decision_point": 3,
+          "tick": 1,
+          "snapshot_fingerprint": "3333333333333333333333333333333333333333333333333333333333333333",
+          "snapshot_identity": {
+            "ABM": "4444444444444444444444444444444444444444444444444444444444444444",
+            "network": "5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          "memory_view": [
+            {
+              "memory_id": "M1",
+              "memory_event_id": "ME12",
+              "sequence": 12,
+              "memory_expansion_ordinal": 1,
+              "event_type": "self_decision",
+              "direction": "internal",
+              "authority": "self",
+              "source_agent_id": "agent-4",
+              "source_decision_context_id": "ctx_dp2_tick0_75880ad14618c29be12a5ce0a7c40de8",
+              "source_answer_unit_id": "ctx_dp2_tick0_75880ad14618c29be12a5ce0a7c40de8::T1",
+              "source_task_id": "T1",
+              "source_answer_slot_id": "slot_2694616b7db4f92678228905",
+              "source_answer_key": "WAIT",
+              "decision_point": 2,
+              "tick": 0,
+              "reflection_text": "I previously chose to wait while monitoring road access."
+            }
+          ],
+          "memory_events": [
+            {
+              "memory_event_id": "ME12",
+              "sequence": 12,
+              "event_type": "self_decision",
+              "direction": "internal",
+              "authority": "self",
+              "source_agent_id": "agent-4",
+              "decision_context_id": "ctx_dp2_tick0_75880ad14618c29be12a5ce0a7c40de8",
+              "decision_point": 2,
+              "tick": 0,
+              "status": "completed"
+            }
+          ],
+          "surroundings": [
+            {
+              "surrounding_id": "SURR1",
+              "source": "ABM",
+              "path": "$[\"road\"][\"access\"]",
+              "value": "restricted",
+              "snapshot_fingerprint": "3333333333333333333333333333333333333333333333333333333333333333"
+            }
+          ],
+          "tasks": [
+            {
+              "task_id": "T1",
+              "task_ordinal": 1,
+              "answer_slot_id": "slot_2694616b7db4f92678228905",
+              "answer_slot_basis": {
+                "algorithm": "answer_slot.v1",
+                "authored_item_id": "A1",
+                "authored_text_sha256": "771fa902990c6b207ce5a0ef240a874f7674f4a725aa1baac4396574fa42590b",
+                "basis_sha256": "2694616b7db4f92678228905a533fc7ed426e5b29c5df7221993c1ac121d80ea",
+                "source_occurrence": 1,
+                "authored_subitem_ordinal": 1,
+                "kind": "question"
+              },
+              "outcome_contract": {
+                "mode": "catalogue",
+                "options": [
+                  {
+                    "key": "EVACUATE",
+                    "label": "Evacuate"
+                  },
+                  {
+                    "key": "WAIT",
+                    "label": "Wait"
+                  }
+                ]
+              },
+              "outcome_contract_sha256": "7e4aceb5790a17ed4c50509123be045b70d72692702eca54a60528e1868d278a",
+              "kind": "question",
+              "title": "Evacuation choice",
+              "instruction": "Choose whether to evacuate.",
+              "status": "completed",
+              "answer": {
+                "key": "EVACUATE",
+                "label": "Evacuate",
+                "raw": "I will evacuate immediately."
+              },
+              "answer_ledger": [],
+              "profile_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+              "profile_facts": [
+                {
+                  "fact_id": "V1",
+                  "domain": "mobility",
+                  "value": "limited",
+                  "role": "direct_candidate",
+                  "profile_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "pathway_package_fingerprint": "2222222222222222222222222222222222222222222222222222222222222222",
+              "pathways": [
+                {
+                  "evidence_id": "P1",
+                  "pid": 1,
+                  "kind": "edge",
+                  "depth": 1,
+                  "label": "risk to protective action",
+                  "variables": [
+                    "risk",
+                    "protective_action"
+                  ],
+                  "mechanism": "Perceived danger increases protective action.",
+                  "pathway_package_fingerprint": "2222222222222222222222222222222222222222222222222222222222222222"
+                }
+              ],
+              "responder": {
+                "story": "I will evacuate immediately.",
+                "evidence_chain": [
+                  "M1",
+                  "SURR1",
+                  "V1",
+                  "P1"
+                ],
+                "reasoning_steps": [
+                  {
+                    "evidence_id": "M1",
+                    "stage": "framing",
+                    "contribution": "The prior decision establishes continuing concern."
+                  },
+                  {
+                    "evidence_id": "SURR1",
+                    "stage": "narrowing",
+                    "contribution": "Current road access makes delay less safe."
+                  },
+                  {
+                    "evidence_id": "V1",
+                    "stage": "narrowing",
+                    "contribution": "Limited mobility increases the cost of waiting."
+                  },
+                  {
+                    "evidence_id": "P1",
+                    "stage": "decision",
+                    "contribution": "The protective-action mechanism supports evacuation."
+                  }
+                ]
+              }
+            },
+            {
+              "task_id": "T2",
+              "task_ordinal": 2,
+              "answer_slot_id": "slot_46efe45eb0a05f88d4c475dd",
+              "answer_slot_basis": {
+                "algorithm": "answer_slot.v1",
+                "authored_item_id": "A2",
+                "authored_text_sha256": "eb8128ed1d6880c498f15695133ace09c472e369b6f1aaf91f9c2ab8a28a91f6",
+                "basis_sha256": "46efe45eb0a05f88d4c475dd6d28d9861553574a8a6f5152cf74f7e82e7c3c20",
+                "source_occurrence": 1,
+                "authored_subitem_ordinal": 1,
+                "kind": "question"
+              },
+              "outcome_contract": {
+                "mode": "catalogue",
+                "options": [
+                  {
+                    "key": "LOW_CONFIDENCE",
+                    "label": "Low confidence"
+                  },
+                  {
+                    "key": "MEDIUM_CONFIDENCE",
+                    "label": "Medium confidence"
+                  },
+                  {
+                    "key": "HIGH_CONFIDENCE",
+                    "label": "High confidence"
+                  }
+                ]
+              },
+              "outcome_contract_sha256": "27d0d2819e732d8964d2921eacabe0648b5b650314bcb0bf8775683a8ba57a0e",
+              "kind": "question",
+              "title": "Evacuation confidence",
+              "instruction": "State confidence in the evacuation choice.",
+              "status": "completed",
+              "answer": {
+                "key": "HIGH_CONFIDENCE",
+                "label": "High confidence",
+                "raw": "I have high confidence in that choice."
+              },
+              "answer_ledger": [
+                {
+                  "ledger_id": "L1",
+                  "source_answer_unit_id": "ctx_dp3_tick1_ea40168147120ac4ed60eae7e807d862::T1",
+                  "source_task_id": "T1",
+                  "source_answer_slot_id": "slot_2694616b7db4f92678228905",
+                  "answer_key": "EVACUATE",
+                  "answer_raw": "I will evacuate immediately.",
+                  "authority": "answer_ledger"
+                }
+              ],
+              "profile_facts": [],
+              "pathways": [],
+              "responder": {
+                "story": "I have high confidence in that choice.",
+                "evidence_chain": [
+                  "L1"
+                ],
+                "reasoning_steps": [
+                  {
+                    "evidence_id": "L1",
+                    "stage": "decision",
+                    "contribution": "The earlier answer is explicitly used to state confidence."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

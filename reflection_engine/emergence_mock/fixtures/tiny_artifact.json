@@ -1,0 +1,531 @@
+{
+  "schema": "reflection_run_artifact",
+  "measurement": {
+    "run_id": "tiny",
+    "agent_types": [
+      {
+        "agent_type": "Citizen",
+        "agent_type_id": "type"
+      }
+    ],
+    "observations": [
+      {
+        "observation_id": "o0",
+        "agent_id": "a",
+        "agent_type_id": "type",
+        "context": {
+          "decision_point": "1",
+          "tick": 1,
+          "abm_colour": "white",
+          "contacted_before_decision": true,
+          "task_title": "Choose"
+        },
+        "realised_action": {
+          "key": "yes"
+        }
+      },
+      {
+        "observation_id": "o1",
+        "agent_id": "b",
+        "agent_type_id": "type",
+        "context": {
+          "decision_point": "1",
+          "tick": 1,
+          "abm_colour": "white",
+          "contacted_before_decision": false,
+          "task_title": "Choose"
+        },
+        "realised_action": {
+          "key": "yes"
+        }
+      },
+      {
+        "observation_id": "o2",
+        "agent_id": "a",
+        "agent_type_id": "type",
+        "context": {
+          "decision_point": "2",
+          "tick": 1,
+          "abm_colour": "blue",
+          "contacted_before_decision": true,
+          "task_title": "Choose"
+        },
+        "realised_action": {
+          "key": "yes"
+        }
+      },
+      {
+        "observation_id": "o3",
+        "agent_id": "b",
+        "agent_type_id": "type",
+        "context": {
+          "decision_point": "2",
+          "tick": 1,
+          "abm_colour": "blue",
+          "contacted_before_decision": false,
+          "task_title": "Choose"
+        },
+        "realised_action": {
+          "key": "yes"
+        }
+      },
+      {
+        "observation_id": "o4",
+        "agent_id": "c",
+        "agent_type_id": "type",
+        "context": {
+          "decision_point": "2",
+          "tick": 1,
+          "abm_colour": "blue",
+          "contacted_before_decision": false,
+          "task_title": "Choose"
+        },
+        "realised_action": {
+          "key": "yes"
+        }
+      },
+      {
+        "observation_id": "o5",
+        "agent_id": "c",
+        "agent_type_id": "type",
+        "context": {
+          "decision_point": "3",
+          "tick": 1,
+          "abm_colour": "blue",
+          "contacted_before_decision": false,
+          "task_title": "Choose"
+        },
+        "realised_action": {
+          "key": "yes"
+        }
+      }
+    ],
+    "tables": {
+      "low_to_high_mapping_table": [
+        {
+          "observation_id": "o0",
+          "signal_id": "s0",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e0",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o0",
+          "signal_id": "s1",
+          "highlevel_id": "supplies",
+          "inventory_id": "bags",
+          "low_level_label": "bags",
+          "direction": "mixed",
+          "evidence_ref_id": "e1",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o1",
+          "signal_id": "s2",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "negative",
+          "evidence_ref_id": "e2",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o1",
+          "signal_id": "s3",
+          "highlevel_id": "travel",
+          "inventory_id": "road",
+          "low_level_label": "road",
+          "direction": "positive",
+          "evidence_ref_id": "e3",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o2",
+          "signal_id": "s4",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e4",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o2",
+          "signal_id": "s5",
+          "highlevel_id": "supplies",
+          "inventory_id": "bags",
+          "low_level_label": "bags",
+          "direction": "positive",
+          "evidence_ref_id": "e5",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o2",
+          "signal_id": "s6",
+          "highlevel_id": "travel",
+          "inventory_id": "road",
+          "low_level_label": "road",
+          "direction": "negative",
+          "evidence_ref_id": "e6",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o3",
+          "signal_id": "s7",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "negative",
+          "evidence_ref_id": "e7",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o3",
+          "signal_id": "s8",
+          "highlevel_id": "travel",
+          "inventory_id": "road",
+          "low_level_label": "road",
+          "direction": "negative",
+          "evidence_ref_id": "e8",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o3",
+          "signal_id": "s9",
+          "highlevel_id": "supplies",
+          "inventory_id": "bags",
+          "low_level_label": "bags",
+          "direction": "mixed",
+          "evidence_ref_id": "e9",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o4",
+          "signal_id": "s10",
+          "highlevel_id": "travel",
+          "inventory_id": "road",
+          "low_level_label": "road",
+          "direction": "mixed",
+          "evidence_ref_id": "e10",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o4",
+          "signal_id": "s11",
+          "highlevel_id": "travel",
+          "inventory_id": "road",
+          "low_level_label": "road",
+          "direction": "positive",
+          "evidence_ref_id": "e11",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o4",
+          "signal_id": "s12",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e12",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o4",
+          "signal_id": "s13",
+          "highlevel_id": "supplies",
+          "inventory_id": "bags",
+          "low_level_label": "bags",
+          "direction": "positive",
+          "evidence_ref_id": "e13",
+          "agent_type_id": "type"
+        },
+        {
+          "observation_id": "o0",
+          "signal_id": "s0",
+          "highlevel_id": "supplies",
+          "inventory_id": "kits",
+          "low_level_label": "kits",
+          "direction": "positive",
+          "evidence_ref_id": "e0",
+          "agent_type_id": "type"
+        }
+      ],
+      "low_level_signal_table": [
+        {
+          "signal_id": "s0",
+          "atomic_note": "Note 0"
+        },
+        {
+          "signal_id": "s1",
+          "atomic_note": "Note 1"
+        },
+        {
+          "signal_id": "s2",
+          "atomic_note": "Note 2"
+        },
+        {
+          "signal_id": "s3",
+          "atomic_note": "Note 3"
+        },
+        {
+          "signal_id": "s4",
+          "atomic_note": "Note 4"
+        },
+        {
+          "signal_id": "s5",
+          "atomic_note": "Note 5"
+        },
+        {
+          "signal_id": "s6",
+          "atomic_note": "Note 6"
+        },
+        {
+          "signal_id": "s7",
+          "atomic_note": "Note 7"
+        },
+        {
+          "signal_id": "s8",
+          "atomic_note": "Note 8"
+        },
+        {
+          "signal_id": "s9",
+          "atomic_note": "Note 9"
+        },
+        {
+          "signal_id": "s10",
+          "atomic_note": "Note 10"
+        },
+        {
+          "signal_id": "s11",
+          "atomic_note": "Note 11"
+        },
+        {
+          "signal_id": "s12",
+          "atomic_note": "Note 12"
+        },
+        {
+          "signal_id": "s13",
+          "atomic_note": "Note 13"
+        }
+      ],
+      "high_level_category_table": [
+        {
+          "agent_type_id": "type",
+          "highlevel_id": "supplies",
+          "highlevel_label": "supplies",
+          "source_node_ids": "['sub-supplies']"
+        },
+        {
+          "agent_type_id": "type",
+          "highlevel_id": "travel",
+          "highlevel_label": "travel",
+          "source_node_ids": "['sub-travel']"
+        }
+      ],
+      "hierarchy_node_table": [
+        {
+          "agent_type_id": "type",
+          "node_id": "sub-supplies",
+          "label": "sub-supplies",
+          "pyramid_level": "1",
+          "operation_kind": "llm",
+          "source_node_ids": [
+            "group-kits",
+            "group-bags"
+          ],
+          "inventory_ids": [
+            "kits",
+            "bags"
+          ]
+        },
+        {
+          "agent_type_id": "type",
+          "node_id": "group-kits",
+          "label": "group-kits",
+          "pyramid_level": "1",
+          "operation_kind": "semantic_embedding",
+          "source_node_ids": [
+            "exact-kits"
+          ],
+          "inventory_ids": [
+            "kits"
+          ]
+        },
+        {
+          "agent_type_id": "type",
+          "node_id": "exact-kits",
+          "label": "exact-kits",
+          "pyramid_level": "1",
+          "operation_kind": "exact",
+          "source_node_ids": [],
+          "inventory_ids": [
+            "kits"
+          ]
+        },
+        {
+          "agent_type_id": "type",
+          "node_id": "group-bags",
+          "label": "group-bags",
+          "pyramid_level": "1",
+          "operation_kind": "semantic_embedding",
+          "source_node_ids": [
+            "exact-bags"
+          ],
+          "inventory_ids": [
+            "bags"
+          ]
+        },
+        {
+          "agent_type_id": "type",
+          "node_id": "exact-bags",
+          "label": "exact-bags",
+          "pyramid_level": "1",
+          "operation_kind": "exact",
+          "source_node_ids": [],
+          "inventory_ids": [
+            "bags"
+          ]
+        },
+        {
+          "agent_type_id": "type",
+          "node_id": "sub-travel",
+          "label": "sub-travel",
+          "pyramid_level": "1",
+          "operation_kind": "llm",
+          "source_node_ids": [
+            "group-road"
+          ],
+          "inventory_ids": [
+            "road"
+          ]
+        },
+        {
+          "agent_type_id": "type",
+          "node_id": "group-road",
+          "label": "group-road",
+          "pyramid_level": "1",
+          "operation_kind": "semantic_embedding",
+          "source_node_ids": [
+            "exact-road"
+          ],
+          "inventory_ids": [
+            "road"
+          ]
+        },
+        {
+          "agent_type_id": "type",
+          "node_id": "exact-road",
+          "label": "exact-road",
+          "pyramid_level": "1",
+          "operation_kind": "exact",
+          "source_node_ids": [],
+          "inventory_ids": [
+            "road"
+          ]
+        }
+      ],
+      "low_level_inventory_table": [
+        {
+          "agent_type_id": "type",
+          "inventory_id": "kits",
+          "label": "kits"
+        },
+        {
+          "agent_type_id": "type",
+          "inventory_id": "bags",
+          "label": "bags"
+        },
+        {
+          "agent_type_id": "type",
+          "inventory_id": "road",
+          "label": "road"
+        }
+      ]
+    },
+    "provenance": {
+      "evidence_catalog_table": [
+        {
+          "evidence_ref_id": "e0",
+          "source_type": "profile_fact",
+          "source_agent_id": "a",
+          "canonical_reflection_text": "Observed statement 0"
+        },
+        {
+          "evidence_ref_id": "e1",
+          "source_type": "prior_self_decision",
+          "source_agent_id": "a",
+          "canonical_reflection_text": "Observed statement 1"
+        },
+        {
+          "evidence_ref_id": "e2",
+          "source_type": "other_agent_report",
+          "source_agent_id": "a",
+          "canonical_reflection_text": "Observed statement 2"
+        },
+        {
+          "evidence_ref_id": "e3",
+          "source_type": "network_state",
+          "source_agent_id": "",
+          "canonical_reflection_text": "Observed statement 3"
+        },
+        {
+          "evidence_ref_id": "e4",
+          "source_type": "current_decision_answer",
+          "source_agent_id": "a",
+          "canonical_reflection_text": "Observed statement 4"
+        },
+        {
+          "evidence_ref_id": "e5",
+          "source_type": "behavioral_pathway",
+          "source_agent_id": "a",
+          "canonical_reflection_text": "Observed statement 5"
+        },
+        {
+          "evidence_ref_id": "e6",
+          "source_type": "other_agent_report",
+          "source_agent_id": "generator",
+          "canonical_reflection_text": "Observed statement 6"
+        },
+        {
+          "evidence_ref_id": "e7",
+          "source_type": "other_agent_report",
+          "source_agent_id": "b",
+          "canonical_reflection_text": "Observed statement 7"
+        },
+        {
+          "evidence_ref_id": "e8",
+          "source_type": "abm_state",
+          "source_agent_id": "",
+          "canonical_reflection_text": "Observed statement 8"
+        },
+        {
+          "evidence_ref_id": "e9",
+          "source_type": "other_agent_report",
+          "source_agent_id": "a",
+          "canonical_reflection_text": "Observed statement 9"
+        },
+        {
+          "evidence_ref_id": "e10",
+          "source_type": "prior_self_decision",
+          "source_agent_id": "c",
+          "canonical_reflection_text": "Observed statement 10"
+        },
+        {
+          "evidence_ref_id": "e11",
+          "source_type": "custom",
+          "source_agent_id": "",
+          "canonical_reflection_text": "Observed statement 11"
+        },
+        {
+          "evidence_ref_id": "e13",
+          "source_type": "current_decision_answer",
+          "source_agent_id": "c",
+          "canonical_reflection_text": "Observed statement 13"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "kind": "simulation_artifact_project_catalog",
+    "projects": {
+      "11111111-1111-4111-8111-111111111111": {
+        "name": "Example — Bushfire Warning",
+        "created_at": "2026-10-28T04:00:00Z",
+        "updated_at": "2026-10-28T05:10:01Z",
+        "checkpoint_high_water": 7
+      }
+    },
+    "artifacts": {
+      "22222222-2222-4222-8222-222222222222": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "name": "Checkpoint 007 · Spawn & Colour · 28 Oct 2026, 15:10",
+        "registered_at": "2026-10-28T05:10:01Z",
+        "path": "bushfire-design/artifacts/simulation_design_artifact_v2_20261028T051000000000Z_22222222-2222-4222-8222-222222222222.json",
+        "checkpoint_sequence": 7,
+        "request_id": "33333333-3333-4333-8333-333333333333",
+        "display_metadata": {
+          "version": 1,
+          "schema_version": 2,
+          "created_at": "2026-10-28T05:10:00Z",
+          "source_run_id": "bushfire-design",
+          "status": "draft",
+          "checksum": "0000000000000000000000000000000000000000000000000000000000000000",
+          "origin_page": "Spawn & Colour",
+          "includes_drafts": true
+        }
+      }
+    }
+  },
+  {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Checkpoint catalogue registration with display metadata",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "project_id",
+      "name",
+      "registered_at",
+      "path"
+    ],
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "registered_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "path": {
+        "type": "string",
+        "minLength": 1
+      },
+      "checkpoint_sequence": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "request_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "display_metadata": {
+        "$ref": "#/$defs/displayMetadata"
+      }
+    },
+    "$defs": {
+      "displayMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "schema_version",
+          "created_at",
+          "source_run_id",
+          "status",
+          "checksum"
+        ],
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "schema_version": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source_run_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "ready"
+            ]
+          },
+          "checksum": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "origin_page": {
+            "type": "string",
+            "minLength": 1
+          },
+          "includes_drafts": {
+            "type": "boolean"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "schema_version": {
+                  "const": 2
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "origin_page",
+                "includes_drafts"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "origin_page"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "includes_drafts"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "schema_version": "pre_simulation_publication.v1",
+    "project_id": "20",
+    "builder_id": "20",
+    "subsystem": "network_builder",
+    "revision": 3,
+    "status": "completed",
+    "published_at": "2026-10-28T05:10:00Z",
+    "source": null,
+    "artifacts": {
+      "unified_network": {
+        "artifact_type": "simulation_network_handoff",
+        "path": "output/unified_network.json.gz",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "summary": {
+      "agent_count": 60,
+      "pathways_included": false
+    },
+    "publication_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Existing network publication metadata used by discovery",
+    "type": "object",
+    "required": [
+      "schema_version",
+      "project_id",
+      "builder_id",
+      "subsystem",
+      "revision",
+      "status",
+      "published_at",
+      "artifacts",
+      "publication_fingerprint"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": "pre_simulation_publication.v1"
+      },
+      "project_id": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "builder_id": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "subsystem": {
+        "const": "network_builder"
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "status": {
+        "const": "completed"
+      },
+      "published_at": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "artifacts": {
+        "type": "object",
+        "required": [
+          "unified_network"
+        ],
+        "propertyNames": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "summary": {
+        "type": "object"
+      },
+      "publication_fingerprint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "artifact_type",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+]

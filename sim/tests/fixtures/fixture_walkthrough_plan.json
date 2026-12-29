@@ -1,0 +1,280 @@
+{
+  "elements": [
+    {
+      "id": "E1",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    },
+    {
+      "id": "E2",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    },
+    {
+      "id": "E3",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    },
+    {
+      "id": "E4",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    },
+    {
+      "id": "E5",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    },
+    {
+      "id": "E6",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    },
+    {
+      "id": "E7",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    },
+    {
+      "id": "E8",
+      "type": "generator",
+      "abm_snapshot_access": "none"
+    }
+  ],
+  "abm": {
+    "access_level": {
+      "E1": "none",
+      "E2": "none",
+      "E3": "none",
+      "E4": "none",
+      "E5": "none",
+      "E6": "none",
+      "E7": "none",
+      "E8": "none"
+    }
+  },
+  "network": {
+    "signaling_payload_batch": [
+      {
+        "layer_id": 1,
+        "task_type": "ADD",
+        "element_id": "E3",
+        "element_type": "Generator",
+        "element_connections": [
+          {
+            "element_id": "E4",
+            "element_type": "Generator",
+            "narrative": "E3->E4"
+          }
+        ]
+      },
+      {
+        "layer_id": 1,
+        "task_type": "ADD",
+        "element_id": "E5",
+        "element_type": "Generator",
+        "element_connections": [
+          {
+            "element_id": "E6",
+            "element_type": "Generator",
+            "narrative": "E5->E6"
+          }
+        ]
+      },
+      {
+        "layer_id": 1,
+        "task_type": "ADD",
+        "element_id": "E6",
+        "element_type": "Generator",
+        "element_connections": [
+          {
+            "element_id": "E1",
+            "element_type": "Generator",
+            "narrative": "E6->E1"
+          }
+        ]
+      }
+    ]
+  },
+  "lifecycle": {
+    "rules": []
+  },
+  "structures": {
+    "S1": {
+      "name": "S1",
+      "initial_active": true,
+      "element_ids": [
+        "E3",
+        "E4"
+      ],
+      "execution_plan": [
+        {
+          "step_id": "s1_snapshot",
+          "type": "abm_push",
+          "element_ids": [
+            "E3"
+          ]
+        },
+        {
+          "step_id": "s1_cycle",
+          "type": "element_cycle",
+          "element_ids": [
+            "E3"
+          ],
+          "action": "dock_and_send"
+        }
+      ],
+      "conditional_execution": {
+        "flows": [
+          {
+            "flow_id": "E3_to_E4",
+            "stages": [
+              {
+                "generator_id": "E3",
+                "action": "dock_and_send"
+              },
+              {
+                "generator_id": "E4",
+                "action": "dock_and_send"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "S2": {
+      "name": "S2",
+      "initial_active": true,
+      "element_ids": [
+        "E5",
+        "E6"
+      ],
+      "execution_plan": [
+        {
+          "step_id": "s2_cycle",
+          "type": "element_cycle",
+          "element_ids": [
+            "E5"
+          ],
+          "action": "dock_and_send"
+        },
+        {
+          "step_id": "s2_snapshot",
+          "type": "abm_push",
+          "element_ids": [
+            "E6"
+          ]
+        }
+      ],
+      "conditional_execution": {
+        "flows": [
+          {
+            "flow_id": "E5_to_E6_to_E1",
+            "stages": [
+              {
+                "generator_id": "E5",
+                "action": "dock_and_send"
+              },
+              {
+                "generator_id": "E6",
+                "action": "dock_and_send"
+              },
+              {
+                "generator_id": "E1",
+                "action": "dock_and_send"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "S3": {
+      "element_ids": [
+        "E7"
+      ],
+      "execution_plan": [
+        {
+          "step_id": "s3_cycle",
+          "type": "element_cycle",
+          "element_ids": [
+            "E7"
+          ],
+          "action": "dock_and_send"
+        }
+      ]
+    },
+    "S4": {
+      "element_ids": [
+        "E8"
+      ],
+      "execution_plan": [
+        {
+          "step_id": "s4_cycle",
+          "type": "element_cycle",
+          "element_ids": [
+            "E8"
+          ],
+          "action": "dock_and_send"
+        }
+      ]
+    }
+  },
+  "run_config": {
+    "run_id": "structures-walkthrough",
+    "seed": 11,
+    "decision_points": 1,
+    "ticks_per_decision_point": 2,
+    "execution_plan": [
+      {
+        "step_id": "outside_e1",
+        "type": "element_cycle",
+        "element_ids": [
+          "E1"
+        ],
+        "action": "dock_and_send"
+      },
+      {
+        "step_id": "outside_e2",
+        "type": "element_cycle",
+        "element_ids": [
+          "E2"
+        ],
+        "action": "dock_and_send"
+      },
+      {
+        "step_id": "parallel_structures",
+        "type": "structure_section",
+        "structure_ids": [
+          "S1",
+          "S2"
+        ]
+      },
+      {
+        "step_id": "outside_setup",
+        "type": "network_snapshot"
+      },
+      {
+        "step_id": "second_group",
+        "type": "structure_section",
+        "structure_ids": [
+          "S3",
+          "S4"
+        ]
+      }
+    ],
+    "conditional_execution": {
+      "flows": []
+    },
+    "reflection_ingestion": {
+      "enabled": false
+    },
+    "structure_execution": {
+      "engine_updates": "sequential",
+      "llm_calls": "parallel_across_structures",
+      "max_in_flight_llm_calls": 2,
+      "reply_order": "ready_with_dependencies",
+      "barrier": "structure_section"
+    },
+    "continuation_enabled": true
+  }
+}

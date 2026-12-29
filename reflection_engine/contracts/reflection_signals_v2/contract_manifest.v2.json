@@ -1,0 +1,21 @@
+{
+  "schema_version": "reflection_contract_manifest.v2",
+  "input_schema_version": "reflection_signals.v2",
+  "files": {
+    "reflection_signals.v2.schema.json": "sha256:1e0cdc2a004cfb14e1ee6d88fde8d94fcb4b1502dffe4144b74b1058a80cfedf",
+    "simulation_reflection_signals.v2.schema.json": "sha256:cabdb61ee8a7655948cb1ffb8c3f8239dd9a862e660c07daff45d14bae40d7ef",
+    "simulation_reflection_decision.v2.schema.json": "sha256:aa9b7b1b1c505fe9ae80617629a65f4dc4890bfde87ae8cf70a66006b2c5c8b5",
+    "simulation_reflection_capture.v2.schema.json": "sha256:65e66c0c05584245db75ae61b849972441d3cc03a7aed370b6b09190e5e5a27e",
+    "evidence_families.v2.json": "sha256:2222d514201ccbf978c8cccaa785bb43e912300e6f487180bfcbb86eeda46a01"
+  },
+  "contract_revision": "sha256:aaf909440546f97b4c9172cd369e00185398a6912997eb7725a5da4b1e85adb6",
+  "current_simulation_producer_revision": "sha256:aaf909440546f97b4c9172cd369e00185398a6912997eb7725a5da4b1e85adb6",
+  "accepted_simulation_producer_revisions": [
+    "sha256:c1d72dbd1e0b05f2803416e337609fbba27311b05d2714e5e8346caa80e1d405",
+    "sha256:ff19c2a75174b837ec16b7490cc2509ccf47e8fa8d8ab4d49b55f891477144e3",
+    "sha256:549da7d4a62c0d00bdaf41a50669ce539ff3cec04fef98838ec7ab4a7d50ef40",
+    "sha256:3aa6ecf9854676fd643163a942e06cc859d5b82ced529b459acc769581b082ea",
+    "sha256:5964d2c2db409d5a9455132058c73970ae40dc915089b2bfd1c04cee179db356",
+    "sha256:aaf909440546f97b4c9172cd369e00185398a6912997eb7725a5da4b1e85adb6"
+  ]
+}

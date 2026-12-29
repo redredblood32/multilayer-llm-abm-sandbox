@@ -1,0 +1,85 @@
+"""Modular generator, tool, docking and decision-evidence export for Reflection."""
+from __future__ import annotations
+
+from .contracts import (
+    CORE_SHEETS,
+    SCHEMA_VERSION,
+    WORKBOOK_NAME,
+    ActionKind,
+    ActorKind,
+    CompanionDiagnostics,
+    CompanionSpec,
+    CompanionValidationError,
+    Coverage,
+    CoverageStatus,
+    DeliveryMode,
+    DiscoveryCandidate,
+    DiscoveryOutcome,
+    DiscoveryResult,
+    ExportCancelledError,
+    ExportPreview,
+    InteractionExportError,
+    Issue,
+    IssueSeverity,
+    MatchMethod,
+    PreviewTable,
+    SelectionMode,
+    SourceBundle,
+    SourceStabilityError,
+    TypedId,
+)
+from .discovery import (
+    clear_companion_caches,
+    discover_companion,
+    validate_completion_manifest,
+    validate_safe_member_path,
+)
+from .evidence import link_evidence
+from .export import collect_issues, export_interactions_workbook, write_interactions
+from .generators import iter_generator_rows, load_generator_trace
+from .interactions import build_interactions
+from .sources import open_sources, preview_interaction_export
+from .store import InteractionStore, build_store
+
+__all__ = [
+    "ActionKind",
+    "ActorKind",
+    "CORE_SHEETS",
+    "CompanionDiagnostics",
+    "CompanionSpec",
+    "CompanionValidationError",
+    "Coverage",
+    "CoverageStatus",
+    "DeliveryMode",
+    "DiscoveryCandidate",
+    "DiscoveryOutcome",
+    "DiscoveryResult",
+    "ExportCancelledError",
+    "ExportPreview",
+    "InteractionExportError",
+    "InteractionStore",
+    "Issue",
+    "IssueSeverity",
+    "MatchMethod",
+    "PreviewTable",
+    "SCHEMA_VERSION",
+    "SelectionMode",
+    "SourceBundle",
+    "SourceStabilityError",
+    "TypedId",
+    "WORKBOOK_NAME",
+    "build_interactions",
+    "build_store",
+    "clear_companion_caches",
+    "collect_issues",
+    "discover_companion",
+    "export_interactions_workbook",
+    "iter_generator_rows",
+    "link_evidence",
+    "load_generator_trace",
+    "open_sources",
+    "preview_interaction_export",
+    "validate_completion_manifest",
+    "validate_safe_member_path",
+    "write_interactions",
+]
