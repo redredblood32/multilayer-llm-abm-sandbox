@@ -1,187 +1,195 @@
 # Reflection Engine user guide
 
-Use Reflection Engine to compare the reasons Agents give for their decisions and export the supporting records to Excel.
+Use Reflection Engine to compare the reasons agents give for their decisions. You can read the answers behind each theme and export the records to Excel.
 
-The fictional [worked example](worked-example.md) asks how a household without a car managed to leave after a bushfire warning.
+In the [bushfire tutorial](worked-example.md), follow a household near bushland that has no car. Did a neighbour offer a lift before the decision? Did the household mention that offer when explaining its choice? These questions need different records.
 
-Follow one household near bushland, its neighbour with a car and another household away from bushland. Check whether the neighbour offered a lift and whether the first household mentioned it. Your simulation may tell a different story.
+[Analyse a run](#analyse-your-first-run) · [Read an answer](#step-4-read-a-household-response) · [Export](#step-5-export-the-workbooks) · [Check the evidence](#step-6-check-the-evidence-for-the-decision) · [Saved work](#return-to-saved-work) · [Troubleshooting](#troubleshooting)
 
 ## Before you start
 
-You need the Reflection file from a finished [Simulation Engine run](../sim/docs/user_manual/simulation_engine.md). Its name looks like `reflection_signals_simulation_engine_<run_id>.json`. JSON is a file format the two tools use to share results.
+- **New analysis.** Save the Reflection file from a finished [Simulation Engine run](../sim/docs/user_manual/simulation_engine.md). The filename looks like `reflection_signals_simulation_engine_<run_id>.json`. JSON is the format the two tools use to exchange results.
+- **Saved analysis.** [Open the dashboard](#return-to-saved-work) to read the results without uploading the file or calling a model again.
+- **Model choice.** Thematic analysis uses a large language model (LLM) to group similar reasons. This guide uses OpenRouter. Have your private API key ready, or follow the [local Ollama instructions](#use-a-local-model).
 
-The first run uses a language model, an AI service that reads answers and groups similar reasons into themes. The steps below use "OpenRouter". You need an API key, a private password for that service. You can also use a local model with "Ollama".
-
-Opening a file, saving settings and reading saved results are free. An online service receives your analysis requests and may charge for them.
+Opening a file, saving settings and reading saved results are free. An online provider receives the text sent for analysis and may charge for requests.
 
 ## Analyse your first run
 
 ### Step 1. Open the simulation file
 
 1. If the software is closed, double-click `Windows/Start.cmd` on Windows or `macOS/Start.command` on a Mac. Keep the start window open.
-2. On the home page, select "Reflection". The "Start Reflection" page opens.
+2. On the home page, select **Reflection**. The **Start Reflection** page opens.
+3. Under **1. Upload simulation results**, leave **Input source** on **Upload JSON** for files up to 200 MB. For larger files, [import the file from disk](#import-a-large-file) and return to item 6.
 
-   If you already analysed the run, find it under "Saved measurements" or "Completed reflections". Select "Open dashboard" and go to Step 4. You do not need to upload the file again.
+   ![Upload JSON and the Upload button under Simulation results file.](images/reflection/upload-results.png)
 
-3. Under "1. Upload simulation results", leave "Input source" set to "Upload JSON". For files over 200 MB, use [Import a large file](#import-a-large-file).
+4. Under **Simulation results file**, choose the Reflection JSON file.
+5. Under **Agent types found**, check the number of completed responses. Check the counts marked **need review** and **failed** separately. Tasks that needed no response are expected and do not count as failures.
+6. Under **2. Analyses**, keep **Run thematic analysis** selected. Leave **Generate decision rules** off for this exercise.
 
-   ![Arrows mark "Upload JSON" and "Upload" under "Simulation results file".](images/reflection/upload-results.png)
+### Step 2. Save settings for both model tasks
 
-4. Under "Simulation results file", choose the Reflection file. "Agent types found" shows how many responses were completed.
-5. Check the counts for "need review" and "failed" if they appear. Some tasks need no answer. Leave those out of your failure count.
+Under **3. Reflection LLM settings**, save a model on each tab. You can use the same model twice.
 
-Under "2. Analyses", make sure "Run thematic analysis" is ticked.
+| Tab | Purpose | Provider for this task |
+|---|---|---|
+| **Response Analysis** | Identify reasons and supporting passages in each answer. | OpenRouter, Ollama or direct OpenAI |
+| **Theme Grouping** | Compare reasons and group similar ones. | OpenRouter or Ollama. Direct OpenAI cannot finish the comparison. |
 
-### Step 2. Save both model settings
+Refreshing the page before launch can clear the selected file and model settings. Your saved API key remains on this computer.
 
-Find "3. Reflection LLM settings". LLM means large language model. "Response Analysis" finds reasons in each answer. "Theme Grouping" brings similar reasons together.
+If you use [Ollama](#use-a-local-model), follow the local instructions on both tabs. For OpenRouter, start on **Response Analysis**.
 
-Refreshing the page before launch can clear your file selection and model settings. Your API key stays saved on this computer.
+1. Under **Provider**, select **OpenRouter**.
+2. Paste your key into **OpenRouter API key**. Look for **API key saved**. Skip this step if you see **Saved key in use**.
+3. Select **Confirm provider**. The **Model** menu appears.
 
-On "Response Analysis", follow these steps.
+   ![OpenRouter and Confirm provider on the Response Analysis tab.](images/reflection/confirm-provider.png)
 
-1. Under "Provider", choose "OpenRouter".
-2. Paste your key into "OpenRouter API key". Look for "API key saved". Skip this step if you see "Saved key in use".
-3. Select "Confirm provider". The "Model" menu appears.
+4. Select a model your account can use. Keep the other settings as they are.
+5. Select **Save model settings** and check for **Model settings saved**.
 
-   ![On "Response Analysis", the arrows point to "OpenRouter" and "Confirm provider".](images/reflection/confirm-provider.png)
+   ![The Model menu and Save model settings button.](images/reflection/save-model.png)
 
-4. Choose a model your account can use. Leave the other settings as they are.
-5. Select "Save model settings". Look for "Model settings saved".
+6. Open **Theme Grouping** and repeat items 1 to 5.
 
-   ![The arrows mark one example in the "Model" menu and the "Save model settings" button.](images/reflection/save-model.png)
+   ![Theme Grouping has its own Confirm provider button.](images/reflection/theme-grouping.png)
 
-Repeat these steps on "Theme Grouping". Choose "OpenRouter" or "Ollama" here. Direct "OpenAI" works for "Response Analysis" but cannot complete theme grouping.
-
-![The "Theme Grouping" tab has its own "Confirm provider" button.](images/reflection/theme-grouping.png)
-
-Leave "Labelling codebook (optional)" empty for your first run.
+Leave **Labelling codebook (optional)** empty for this exercise.
 
 ### Step 3. Start the analysis
 
-With an online provider, charges can begin at the next step. They include comparing themes as well as reading answers.
+**Online charges can begin here.** Both reading the responses and comparing themes can incur charges. Closing the browser tab leaves the analysis running.
 
-1. Select "Run selected analyses". You should see "Analysis running". If the file and settings match an unfinished analysis, Reflection can resume it.
+1. Select **Run selected analyses**. Look for **Analysis running**. If the file and settings match an unfinished analysis, Reflection can resume it.
 
-   ![Arrows mark "Model settings saved" and "Run selected analyses". The optional codebook is empty.](images/reflection/run-analyses.png)
+   ![Run selected analyses appears below the saved model settings and empty codebook field.](images/reflection/run-analyses.png)
 
-2. Wait for "Reflection Dashboard" to open. You can also find the result under "Saved measurements" on "Start Reflection".
+2. Wait for **Reflection Dashboard** to open. If you leave the page, [reopen the saved result](#return-to-saved-work).
 
-Closing the browser tab leaves the analysis running and charges may continue. To stop, select "Cancel analysis". If saving has begun, wait for it to finish.
+To stop, select **Cancel analysis**. Once the software starts saving the results, wait for it to finish.
 
-### Step 4. Find the household's answer
+### Step 4. Read a household response
 
-An Agent is one simulated household in this example. A cohort is a group of answers you can compare.
+An agent represents one household in this exercise. A cohort is a group of answers you can compare. One household can answer at several decision points, so an answer count can exceed the household count.
 
-1. Check the run identifier at the top of "Reflection Dashboard".
-2. Under "Agent type", choose `Resident` if there is more than one type.
-3. Open "Cohorts". Start with "All agents" on the left.
-4. In "Decisions in this cohort", choose the decision about leaving after the warning. "Response distribution" shows how often each choice occurred.
-5. Select the choice for leaving to narrow the answers. If nobody chose it, check what households chose instead.
+1. On **Reflection Dashboard**, check the run identifier. Under **Agent type**, select `Resident` if several types appear.
+2. Open **Cohorts** and start with **All agents** on the left.
+3. Under **Decisions in this cohort**, select the question about leaving after the warning. **Response distribution** shows how often each choice occurred.
+4. Select `Leave` to filter the responses. If nobody chose it, inspect the choices that were recorded.
 
-   ![On "Cohorts", the bushfire question has 200 answers from 100 households. The "Leave" filter selects 120 answers.](images/reflection/cohorts.png)
+   ![In this example, 100 households gave 200 answers. The Leave filter selects 120 answers.](images/reflection/cohorts.png)
 
-6. Under "Agent responses", select the identifier of the household without a car. If you need to look it up, use the profile workbook in Step 5.
+5. Under **Agent responses**, select a household without a car. If you need its ID, [export the profile workbook](#step-5-export-the-workbooks) and return here.
 
-   ![In "Agent responses", the arrow points to household 1, which chose "Leave".](images/reflection/agent-responses.png)
+   ![Household 1 chose Leave in this example.](images/reflection/agent-responses.png)
 
-7. Read "Answer" and, when shown, "Story". Check the quotes in the opening, supporting and closing steps against the household's own words.
+6. Read **Answer** and, if shown, **Story**. Compare the opening, supporting and closing quotes with the original answer. Record the household ID, decision point and exact words.
 
-   ![The supporting step quotes the offer of a lift. The original "Answer" says the household can leave with its neighbour.](images/reflection/household-answer.png)
+   ![A supporting step quotes an offer of a lift. The household’s answer says it can leave with its neighbour.](images/reflection/household-answer.png)
 
-Look for a specific link between the offer and the choice. Did the household say it could leave because a neighbour offered a lift? Or did it mention only the warning?
+Did the household describe an offer, say it hoped to get a lift or mention only the warning? A graph can help locate related sources and themes. Read the answer itself before attributing a reason.
 
-If a graph appears, follow the sources and themes behind the selected choice. The graph summarises answers. Check the original words before drawing a conclusion.
+To compare the driver and a household away from bushland, return to **All agents** and clear any choice filter hiding them. If **Reveal response** appears, use it to read an answer outside the current filter.
 
-If you see "Reveal response", select it to read an answer outside the current filter. To compare households, return to "All agents" and check the neighbour's answer and the household away from bushland. Clear any choice filter that hides them.
+### Step 5. Export the workbooks
 
-### Step 5. Save the evidence
+Choose a private folder. The files can include full profiles and answers.
 
-Choose a private folder. The workbooks can contain household profiles and full answers.
+1. In the sidebar, select **Export**. Look for **Export workbooks**.
+2. Select **Browse**, choose a folder and check **Save location**.
 
-1. Select "Export" in the sidebar. You should see "Export workbooks".
-2. Select "Browse" to choose a folder. Its path appears in "Save location".
+   ![Browse, Save location and Export workbooks.](images/reflection/export-workbooks.png)
 
-   ![Arrows mark "Browse" beside "Save location" and the "Export workbooks" button below it.](images/reflection/export-workbooks.png)
+3. Select **Export workbooks**. Wait for the page to show the saved location.
+4. Open the new folder in File Explorer or Finder. Its name begins with `charts_reflection_` or `reflection_dataset_`. Repeat exports add a suffix such as `_2` to preserve earlier copies.
 
-3. Select "Export workbooks". Wait for the page to show where it saved the files.
-4. Open the new folder in File Explorer on Windows or Finder on a Mac. Its name starts with `charts_reflection_` or `reflection_dataset_`. Repeat exports get a number such as `_2` to preserve earlier copies.
-
-| Workbook | What to look for |
+| Workbook | What to check |
 |---|---|
-| `profiles_pathways.xlsx` | On "Profiles", when available, find `no car relies on neighbour` and `near bushland`. Note the `agent_id` for one matching household. |
-| `tasks.xlsx` | Find that household's task and recorded choice. |
-| `labels.xlsx` | Check the themes assigned to its answers. |
-| `interactions.xlsx` (optional) | Check which contacts the simulation recorded. |
-| `chart_data.xlsx` | Read "Guide" and, if present, "Data issues" before using the figures. |
+| `profiles_pathways.xlsx` | On **Profiles**, if available, find `no car relies on neighbour` and `near bushland`. Note the household’s `agent_id`. |
+| `tasks.xlsx` | Match the run, household, decision point and task to the recorded choice. |
+| `labels.xlsx` | Check the themes assigned to the answer. |
+| `interactions.xlsx` (when available) | Check who contacted whom and what the recipient could see and cited. |
+| `chart_data.xlsx` | Read **Guide** and, if present, **Data issues** before using the figures. |
 
-### Step 6. Check what the records support
+### Step 6. Check the evidence for the decision
 
-In `interactions.xlsx`, check "Coverage" first. Look for `complete` for the records you need. Read "Issues" if anything is missing.
+In `interactions.xlsx`, start with **Coverage**. Look for `complete` for the records you need. Read **Issues** if anything is missing. If you lack the workbook or the relevant coverage, you may be able to report the household’s explanation without being able to verify an offer.
 
-![On "Coverage", the rows for citations, inputs and relationships all show "complete" in this example.](images/reflection/coverage.png)
+![Coverage shows complete for citations, inputs and relationships in this example.](images/reflection/coverage.png)
 
-1. In "Relationships", look for contact from the neighbour to the household before the decision.
-2. In "Inputs", check what information was available to the household.
-3. In "Citations", check whether the household referred to that information in its reasoning.
+Keep the same simulation run throughout. Use **Actors** to match the household and driver to their actor keys.
 
-   ![In this example, the "Relationships" row shows 1 under both "observed_in_inputs" and "observed_cited".](images/reflection/relationships.png)
+1. **Relationships** — Look for the driver as sender and the household as recipient. Check the decision point and tick. A rejected delivery does not show that the message arrived.
+2. **Inputs** — Check whether the message appeared in the household’s inputs for the decision you are studying.
+3. **Citations** — Check whether the household cited that input for the relevant task. Match the input key and decision context.
 
-Read the household’s answer to check whether it mentions a lift. A contact record alone cannot tell you what the neighbour offered.
+   ![The Relationships row shows 1 for both observed_in_inputs and observed_cited.](images/reflection/relationships.png)
+
+In the screenshot, one delivery appeared in an input and one was cited. Those counts alone cannot tell you what the neighbour offered or which words the household used. Compare them with the answer in Step 4.
 
 | What you find | How to read it |
 |---|---|
-| A blank cell or `ERROR` | A value does not apply or is unavailable. Do not count it as zero. |
-| "This sheet requires finalized cohorts." | The sheet needs additional group results. You can still read the saved answers. |
+| A blank cell or `ERROR` | The value does not apply or is unavailable. Do not treat it as zero. |
+| “This sheet requires finalized cohorts.” | The sheet needs additional group results. You can still read saved answers. |
 | A count of `0` with complete coverage | The simulation recorded no such events for that selection. |
 
-## Come back later
+## Return to saved work
 
-On "Start Reflection", look under "Saved reflections". Select "Open dashboard" beside a saved result to inspect it without a model call.
+On **Start Reflection**, find **Saved reflections**. Check the filename before choosing an action.
 
-![Under "Saved measurements", the arrow marks "Open dashboard" for the example file.](images/reflection/open-dashboard.png)
+- **Read a result.** Under **Saved measurements** or **Completed reflections**, select **Open dashboard**. Continue at Step 4 without a model call.
 
-Resuming or retrying an online analysis may cost more. Under "Unfinished analyses", select "Continue reflection" to use the original settings. "Retry thematic analysis" can also make paid requests.
+  ![Open dashboard beside an entry under Saved measurements.](images/reflection/open-dashboard.png)
 
-Deletion permanently removes the saved result or unfinished work. To remove a result or unfinished analysis, select "Delete" on its card. Check the filename before selecting "Confirm delete". Select "Cancel" to keep it.
+- **Continue work.** Under **Unfinished analyses**, read the message before selecting **Continue reflection**. Some recoveries can rebuild themes using OpenAI via OpenRouter. Continuing or selecting **Retry thematic analysis** when offered may repeat paid requests.
+- **Delete work.** Select **Delete** on the relevant card. Check the filename again. **Confirm delete** permanently removes the saved result or unfinished work. Choose **Cancel** to keep it.
 
 ## Use a local model
 
-Start Ollama on your computer. Download your chosen chat model and `qwen3-embedding:8b`. The second model compares themes by meaning.
+Start Ollama and download a chat model and `qwen3-embedding:8b`. The second model compares themes by meaning. For local processing, avoid model names ending in `:cloud` or `-cloud`.
 
-On each tab in Step 2, choose "Ollama". Leave "Ollama host" set to `http://localhost:11434`. Select "Test connection" and look for "Connected". Confirm the provider, choose the downloaded chat model and save the settings. Local Ollama uses no API key and has no provider fee. Return to Step 3.
+On **Response Analysis** and **Theme Grouping**, repeat these steps.
 
-![Arrows mark "Ollama" and "Test connection" below the local address.](images/reflection/ollama-settings.png)
+1. Set **Provider** to **Ollama** and leave **Ollama host** at `http://localhost:11434`.
+2. Select **Test connection** and check for **Connected**.
+
+   ![The local Ollama address and Test connection button.](images/reflection/ollama-settings.png)
+
+3. Select **Confirm provider**, choose the downloaded chat model and select **Save model settings**.
+
+Once both tabs are saved, continue at Step 3. Local Ollama requires no API key and has no provider fee.
 
 ## Import a large file
 
-The import limit is 40 GiB. Allow three times the file size plus 64 MiB of free space. Keep the file unchanged while it copies.
+Import files up to 40 GiB from disk. Allow three times the file size plus 64 MiB of free space. Keep the source unchanged while it copies.
 
-1. Under "Input source", choose "Import local file".
-2. Open "Import local file · up to 40 GiB".
-3. Paste the full path into "JSON file path".
+The import limit is separate from the processing limits. Each record must fit within 32 MiB. Analysis allows 64 MiB per agent type and report views allow 128 MiB per agent type.
 
-   ![The "Import local file" option opens a field for the "JSON file path".](images/reflection/import-file.png)
+1. Under **Input source**, select **Import local file**.
+2. Open **Import local file · up to 40 GiB**.
+3. Paste the full path in **JSON file path**.
 
-4. Select "Import local file". Check the filename, size and source run number, then continue at Step 2.
+   ![Import local file exposes the JSON file path field.](images/reflection/import-file.png)
 
-A file can fit the import limit but still be too large to analyse. Allow up to 32 MiB per record. Analysis can load 64 MiB per Agent type. Report views can load 128 MiB each.
+4. Select **Import local file**. Check the filename, size and source run number. Under **2. Analyses**, select **Run thematic analysis** and continue at Step 2.
 
-## If something goes wrong
+## Troubleshooting
 
 | What you see | What to do |
 |---|---|
-| "Upload not ready" | Choose the finished simulation's Reflection file. Keep keys, settings and databases out of the upload. |
-| "Run selected analyses" is grey | Hover over it for the reason. Check that "Run thematic analysis" is ticked and both model settings are saved. |
-| "Codebook unavailable" | Remove the optional file even if the page says both model settings are missing. |
-| Theme grouping stops with Ollama | Download `qwen3-embedding:8b` and select "Continue reflection". |
-| Theme grouping stops with direct OpenAI | Resuming keeps the same provider. A fresh run may repeat charges. Repeat Steps 1 to 3 with "OpenRouter" or "Ollama" for "Theme Grouping". |
-| "Folder chooser unavailable" | Paste the folder path into "Save location". |
-| "Export workbooks" is grey | Fix the file access issue shown and select "Retry". If offered, "Export original four workbooks" omits `interactions.xlsx`. |
-| "Workbooks saved (display error)" | Check the destination folder before exporting again. |
+| **Upload not ready** | Choose the Reflection file from a finished simulation. Keep credentials, settings and databases out of the upload. |
+| **Run selected analyses** is grey | Hover over it for the reason. Check **Run thematic analysis** and save both model tabs. |
+| **Codebook unavailable** | Remove the optional file even if both model settings appear to be missing. |
+| Theme grouping stops with Ollama | Download `qwen3-embedding:8b` and select **Continue reflection** if available. |
+| Theme grouping stops with direct OpenAI | Check the recovery message. If a fresh analysis is needed, repeat Steps 1 to 3 with OpenRouter or Ollama for **Theme Grouping**. A fresh analysis may repeat charges. |
+| **Folder chooser unavailable** | Paste the folder path into **Save location**. |
+| **Export workbooks** is grey | Resolve the file access issue and select **Retry**. If offered, **Export original four workbooks** omits `interactions.xlsx`. |
+| **Workbooks saved (display error)** | Check the destination folder before exporting again. |
 
 ## Close the software
 
 Wait for all runs and exports to finish. Press Enter or Return in the start window to close all three apps.
 
-See the [worked example](worked-example.md) to follow the household from its profile to its decision.
+Return to the [worked example](worked-example.md) to follow the household from its profile to its decision.

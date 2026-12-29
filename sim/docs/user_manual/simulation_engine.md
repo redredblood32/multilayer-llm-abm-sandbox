@@ -1,304 +1,282 @@
 # Simulation Engine user guide
 
-Use Simulation Engine to set the situation, choose when Agents take turns and record their decisions.
+Simulation Engine turns a published network into a simulation. You choose what agents know, when they can act and which decisions they can make. The engine records their responses and interactions for analysis in Reflection.
 
-In the fictional [worked example](../../../docs/worked-example.md), you’ll give 100 households a bushfire warning and let neighbours exchange messages. You can then check whether anyone offered a lift to a household without a car.
+This guide follows the fictional [worked example](../../../docs/worked-example.md). You’ll give 100 households a bushfire warning, let neighbours exchange messages and save the records you need to check whether a household without a car received an offer of a lift.
+
+[Set up the simulation](#run-your-first-simulation) · [Start the run](#step-8-start-and-monitor-the-run) · [Save for Reflection](#step-9-save-the-result-for-reflection) · [Save a design](#save-your-work-and-return-later) · [Change a design](#change-a-design) · [Troubleshooting](#troubleshooting)
 
 ## Before you start
 
-Use [Network Builder](../../../presim/docs/user_manual/network_builder.md) to publish a network of connected `Resident` households. Each household is an Agent. An Agent needs a connection in the right direction to send a message to a neighbour.
+- **Network.** Publish a network of connected `Resident` households in [Network Builder](../../../presim/docs/user_manual/network_builder.md). Note the project name and revision. Each household is an agent. To send a message, it needs a connection in the direction of the recipient.
+- **Storage.** Keep the start window open. Allow at least 256 MB of free space for recovery files on a local drive. Choose a folder outside the software folder, cloud storage and mounted drives.
+- **Language model.** A large language model (LLM) writes each household’s responses. For local use, download a model in Ollama. Models ending in `:cloud` or `-cloud` run online. OpenAI and OpenRouter each require a private API key.
+- **Pathways.** If your network includes behavioural pathways, you also need an OpenRouter key. The engine sends text to OpenRouter to find relevant pathways, even when a local model writes the responses.
 
-Keep the start window open. Allow at least 256 MB of free space on a local disk for the run. Use a folder outside the software folder, away from cloud storage and mounted drives.
-
-You need a language model, the AI that writes each household's responses. You can use a downloaded model running locally in Ollama without a provider fee. OpenAI and OpenRouter require an API key, a password for the service.
-
-If you included pathways, you also need an OpenRouter key. Pathways describe actions a household might consider. Searching them during a run uses an online service even if the household's model runs locally.
-
-Setup in Simulation Engine is free. Online services receive text from your simulation and can charge you from "Run Simulation" onwards. With 100 households, even a short run can involve many requests.
+Setting up the simulation is free. Once you select **Run Simulation**, online providers receive the text you send and may charge for requests. Even a short run with 100 households can involve many requests. To keep this example local, use a network built from profiles alone and downloaded local models for all six roles.
 
 ## Run your first simulation
 
 ### Step 1. Import your network
 
-Switch projects only after saving your work. Switching discards unsaved edits.
+The simulation project holds your design and a copy of the network. A new publication in Network Builder replaces the network available to import. It does not update a copy you’ve already imported.
 
-1. On the home page, select "Simulation". Simulation Engine opens.
-2. Select "Project & artefacts". You can see your simulation projects and the networks available to import.
-3. Select "+ New project".
-4. In "Project name", enter `Bushfire Warning Study`.
-5. Select "Create project". Check the name under "Active project".
-6. In "Published Project Network", choose the matching publication from "Pre-Simulation". If it is missing, select "Refresh Networks".
+> **Save existing work first.** Switching projects discards unsaved edits. A successful import replaces the open design without asking. Select **Update checkpoint** before either action if you need to keep your edits.
 
-   ![Arrows mark the published network for Bushfire Warning Study and the "Import Network" button.](images/import-network.png)
+1. On the home page, select **Simulation**. Open **Project & artefacts**.
+2. Select **+ New project**. Enter `Bushfire Warning Study` in **Project name** and select **Create project**.
+3. Check the name under **Active project**.
+4. Under **Published Project Network**, choose the publication from Pre-Simulation. Match its name and revision to Network Builder. If it’s missing, select **Refresh Networks**.
 
-Importing replaces the open design immediately, without asking. For a design you want to keep, select "Update checkpoint" before importing.
+   ![The published network for Bushfire Warning Study and the Import Network button.](images/import-network.png)
 
-7. Select "Import Network". Look for "Project network loaded". The window closes and the network appears in "Layer view".
-
-The simulation project holds your design. Importing gives it a copy of the published network. If you publish another version, choose that version when you next import.
+5. Select **Import Network**. Look for **Project network loaded**. The window closes and the network appears in **Layer view**.
 
 ### Step 2. Give the households a question
 
-A cluster is a group of Agents you can set up together. Each household keeps its own profile, memory and connections. For this example, work on the whole imported cluster.
+A cluster lets you apply the same settings to several agents. Each household keeps its own profile, memory and connections.
 
-1. In "Elements", expand the layer containing the households.
-2. Select the cluster row. The "Design window" opens. Clicking the chart only highlights a row.
+#### Enable messages and check the role
 
-   ![Under "Elements", an arrow points to the "Imported Cluster · Resident" row.](images/select-cluster.png)
+1. Under **Elements**, expand the layer containing the households. Select the cluster row to open the **Design window**. Selecting the chart only highlights a row.
 
-3. Open "Cluster runtime". Check that "Allow sharing" is selected so households can exchange messages.
-4. Select "Save shared runtime settings". The settings apply to every household in this cluster.
+   ![The Imported Cluster · Resident row under Elements.](images/select-cluster.png)
 
-   ![Arrows mark "Allow sharing" and "Save shared runtime settings".](images/cluster-runtime.png)
+2. Open **Cluster runtime**. Check **Allow sharing** and select **Save shared runtime settings**. This applies the settings to the whole cluster.
 
-5. Open "Shared identity". Check that "Shared agent role" reads `Resident`.
+   ![Allow sharing and Save shared runtime settings.](images/cluster-runtime.png)
 
-Saving the shared identity applies the same role and public description to every member. Keep the imported identity if it is correct.
+3. Open **Shared identity**. Check that **Shared agent role** reads `Resident`. If the role is correct, keep the imported identity. If you change it, select **Save shared identity**. This applies the same role and public description to every member.
 
-6. If you changed the role, select "Save shared identity".
-7. Open "Tasks and behaviour".
+> Leave **Import child profiles (CSV)** untouched. Uploading a file immediately replaces every household’s profile, including unsaved edits, and assigns the new rows at random.
 
-Leave "Import child profiles (CSV)" alone. It replaces every household's profile immediately and assigns the new rows at random.
+#### Write the question and its two possible answers
 
-Use these example entries to make the warning part of the task. Choosing a fire colour later does not write a warning for you.
+1. Open **Tasks and behaviour**. In **Task context**, enter `Your household has received a bushfire warning. Yellow means a warning in your area. Red means the fire is closer.` This gives the colours on the map their meaning.
+2. If the list is empty, select **Add task or question**. In **Task or question text**, enter `Will your household leave or stay after the bushfire warning?`
+3. Under **Response format**, choose **Fixed choices**. The first allowed response appears.
 
-1. In "Task context", enter `Your household has received a bushfire warning. Yellow means a warning in your area. Red means the fire is closer.`
-2. Select "Add task or question" if the list is empty. A question form appears.
-3. In "Task or question text", enter `Will your household leave or stay after the bushfire warning?`
-4. Choose "Fixed choices" under "Response format". The first allowed response appears.
+   ![The bushfire question, Fixed choices and Add allowed response.](images/fixed-choices.png)
 
-   ![The bushfire question with arrows pointing to "Fixed choices" and "Add allowed response".](images/fixed-choices.png)
+4. Enter `LEAVE` in **Saved value** and `Leave` in **Display label**. The engine records the saved value.
+5. Select **Add allowed response**. Under **Edit allowed response**, choose **Allowed response 2**. Enter `STAY` in **Saved value** and `Stay` in **Display label**.
+6. In **Behaviour instructions**, enter `Use your vehicle access, location and messages. You may ask a neighbour for a lift or offer one. Explain what influenced your decision.`
+7. Select **Save tasks and behaviour draft**. Check that the saved draft count updates.
 
-5. In "Saved value", enter `LEAVE`. This is the value recorded for the choice.
-6. In "Display label", enter `Leave`.
-7. Select "Add allowed response".
-8. Under "Edit allowed response", choose "Allowed response 2".
-9. In "Saved value", enter `STAY`.
-10. In "Display label", enter `Stay`.
-11. In "Behaviour instructions", enter `Use your vehicle access, location and messages. You may ask a neighbour for a lift or offer one. Explain what influenced your decision.`
-12. Select "Save tasks and behaviour draft". The saved draft count updates.
+#### Set the rule for answering
 
-Now give the households a rule for when to answer.
+1. Open **Task selection rules** and enter `Answer the warning question on each turn. Reconsider your choice if you receive a message.`
+2. Select **Save task-selection draft**. With the example settings, you should see **2 of 2 required drafts saved**.
 
-1. Open "Task selection rules".
-2. Enter `Answer the warning question on each turn. Reconsider your choice if you receive a message.`
-3. Select "Save task-selection draft".
-4. Open "Decomposition subagent". This section lets you add instructions for breaking down a task.
-5. Leave the extra instructions empty and select "Save decomposition draft".
-6. Open "Tool Planner". Leave its optional settings alone.
-7. Select "Save Tool Planner draft". Check the count of required drafts.
+You can leave **Decomposition subagent** and **Tool Planner** unchanged for this example. If you add instructions for breaking down tasks, select **Save decomposition draft**. If you change tool settings, select **Save Tool Planner draft**. Additional settings can increase the required draft count. Check the count before publishing.
 
-Publishing applies your saved drafts to every member of the cluster. It can replace individual designs. Closing the window alone does not apply your work.
+#### Publish the design and lock the network
 
-8. Select "Publish design to child agents".
+Publishing applies saved drafts to every household in the cluster and can overwrite individual designs. Closing the window alone leaves the drafts unapplied.
 
-   ![The count shows both required drafts are saved. The arrow points to "Publish design to child agents".](images/publish-design.png)
+1. Select **Publish design to child agents**.
 
-9. Select "Close". You return to "Layer view".
-10. Repeat the design steps for any other clusters in the network.
-11. Select "Lock" below "System Architecture". Look for "Network Design locked".
+   ![Both required drafts are saved and the design is ready to publish.](images/publish-design.png)
 
-The lock checks roles and profile variables. The app checks the household questions and instructions later, before the run. Select "Update checkpoint" to keep a copy before setting up the map.
+2. Select **Close** to return to **Layer view**. Repeat the design steps for any other clusters in the network.
+3. Select **Lock** below **System Architecture**. Look for **Network Design locked**.
+4. Select **Update checkpoint** to keep a copy before setting up the map.
+
+The network lock checks roles and profile variables. The engine checks the questions and instructions later, before the run.
 
 ### Step 3. Set up the map
 
-The map is a square grid. Each tile can hold households and change colour over time.
+1. Open **ABM view** and select **Parameters**.
+2. Under **Select grid and subgrid size**, choose **12 x 3**. The map has 12 cells on each side. Each tile spans 3 cells on each side, giving you 16 tiles.
+3. Choose **Manual design** under **Authoring mode** and **Bushfires** under **Simulation type**.
 
-1. Open "ABM view".
-2. Open "Parameters".
-3. Under "Select grid and subgrid size", choose "12 x 3". This divides a grid 12 cells wide into 16 tiles.
-4. Under "Authoring mode", choose "Manual design". You will paint the fire stages yourself.
-5. Set "Simulation type" to "Bushfires".
+   ![A 12 x 3 grid with Manual design and Bushfires selected.](images/parameters.png)
 
-   ![The grid size is "12 x 3", the mode is "Manual design" and the simulation type is "Bushfires".](images/parameters.png)
-
-6. Select "Lock grid size". You can now place households.
+4. Select **Lock grid size**. You can now place the households.
 
 ### Step 4. Place households and mark two fire stages
 
-1. Open "Spawn & Colour". The placement controls are on the left.
-2. Under "Pattern", choose "Uniform Random". This scatters households across the map.
-3. Select "Save Layer Spawn" for each layer. Check that every layer is saved.
+#### Place the households
 
-   ![The Resident layer has 100 households. Arrows mark "Uniform Random" and "Lock Spawn Design".](images/spawn-design.png)
+1. In **ABM view**, open **Spawn & Colour**. On the left, choose **Uniform Random** under **Pattern**.
+2. Select **Save Layer Spawn** for each layer. Check that every layer is saved.
 
-4. Select "Lock Spawn Design". The "Color Design" controls open on the right.
+   ![The Resident layer contains 100 households. Uniform Random is selected.](images/spawn-design.png)
 
-Random placement ignores the `location` in a profile. A household described as `near bushland` can land on any tile. To find a particular household, return to "Parameters" and choose it under "Element" in "Grid inspector".
+3. Select **Lock Spawn Design**. The **Color Design** controls open on the right.
 
-Each decision point is a stage when households can take a turn. Start with a warning in one area.
+Random placement ignores the `location` in a household’s profile. A household described as `near bushland` can land on any tile. To locate a household, open **Parameters** and choose it under **Element** in **Grid inspector**.
 
-1. In "Spawn & Colour", choose "Decision point 1".
-2. Select a tile on the map.
-3. Under "Color", choose "yellow".
-4. Select "Apply Color". The selected tile turns yellow.
+#### Set the decision points
 
-   ![One yellow tile at "Decision point 1". Arrows point to "yellow" under "Color" and to "Save DP grid".](images/paint-tile.png)
+A decision point is a stage when eligible households can act. In this example, one tile changes from yellow to red. The other tiles stay white.
 
-5. Select "Save DP grid". Look for "Saved".
-6. Select "Add new decision point". The new stage starts with the same colours.
-7. On "Decision point 2", select the yellow tile.
-8. Choose "red" under "Color".
-9. Select "Apply Color". The tile turns red.
-10. Select "Save DP grid". Check that "Decision point 2" shows "Saved".
+1. In **Spawn & Colour**, choose **Decision point 1**. Select one tile on the map.
+2. Under **Color**, choose **yellow** and select **Apply Color**. Check that the tile turns yellow.
 
-    ![Tile 5 is red at "Decision point 2". The grid shows "Saved" above "Save DP grid".](images/second-stage.png)
+   ![The yellow tile at Decision point 1 and the Save DP grid button.](images/paint-tile.png)
 
-11. Select "Lock ABM Design". The remaining setup tabs become available.
+3. Select **Save DP grid**. Wait for **Saved** before selecting **Add new decision point**. The new grid inherits the previous colours.
+4. At **Decision point 2**, select the yellow tile. Choose **red** under **Color** and select **Apply Color**.
+5. Select **Save DP grid**. Check that the tile is red and the grid shows **Saved**.
 
-### Step 5. Let neighbours respond
+   ![Tile 5 is red and the second decision point is saved.](images/second-stage.png)
 
-1. Open "Lifecycle & Exposure".
-2. Find the `Resident` row for "white" in "Lifecycle Configuration".
-3. Double-click the `0` in the "budget" column.
-4. Type `1` and press Enter or Return. Leave the coloured rows at `1`.
+6. Select **Lock ABM Design**. The remaining setup tabs become available.
 
-   ![In "Lifecycle Configuration", the "budget" for Resident households on white tiles is 1.](images/white-budget.png)
+### Step 5. Set turn budgets and profile visibility
 
-5. Select "Lock Lifecycle Configuration".
+#### Give neighbours on white tiles a turn
 
-A budget of zero keeps households on that colour inactive. White is the colour of unpainted tiles. A neighbour on a white tile needs a positive budget to answer a request for a lift.
+The **budget** sets how many turns a household can take while the same colour rule applies. A budget of `0` leaves it inactive. Give households on unpainted white tiles a chance to respond, even if the fire is elsewhere.
 
-Next, decide which details connected households can see about each other.
+1. Open **Lifecycle & Exposure**. In **Lifecycle Configuration**, find the `Resident` row for **white**.
+2. Double-click `0` in the **budget** column. Type `1` and press Enter or Return. Leave yellow and red at `1`.
 
-1. In "Exposure Design", choose `Resident` under "Owner Agent type".
-2. For the connected `Resident` audience, select `vehicle access` if you want neighbours to see who has a car.
+   ![The Resident budget is 1 for white tiles.](images/white-budget.png)
 
-   ![The connected Resident audience can see "vehicle access". The arrow marks "Lock Exposure Design".](images/exposure-design.png)
+3. Select **Lock Lifecycle Configuration**.
 
-3. Select "Lock Exposure Design". Both sections should be locked.
+**What happens at the second decision point?** A household on the tile that changes from yellow to red gets a fresh turn. A household that stays on white carries over its remaining budget. If it used its only turn, it cannot answer a later request for a lift while that rule still applies.
 
-Only fields present in every profile of that type appear here. Leave the selection empty to show only the public description. If there is no connected audience, check that you imported a network with links between households.
+#### Choose what neighbours can see
 
-### Step 6. Choose who takes a turn
+1. In **Exposure Design**, choose `Resident` under **Owner Agent type**.
+2. For the connected `Resident` audience, select `vehicle access` if you want neighbours to see who has a car. Leave the selection empty to share only the public description.
 
-1. Open "Execution".
-2. Under "Regular Execution", choose the imported cluster in "Tag to append".
-3. Select "Add". The cluster appears in "Execution Order:". This gives all active members a place in the order.
-4. Add any other clusters you want to take turns. Check that each appears once.
+   ![The connected Resident audience can see vehicle access.](images/exposure-design.png)
 
-   ![The Resident cluster appears once in "Execution Order". The second arrow marks "Lock the Simulation Loop".](images/execution-order.png)
+3. Select **Lock Exposure Design**. Check that both sections are locked.
 
-5. Select "Lock the Simulation Loop". The status changes to "Locked".
+Only fields present in every profile of that type appear here. If no connected audience appears, check that the imported network has links between households.
+
+### Step 6. Set the execution order
+
+A budget determines whether a household can act. The execution order determines when it gets a turn.
+
+1. In **ABM view**, open **Execution**. Under **Regular Execution**, choose the imported cluster in **Tag to append**.
+2. Select **Add**. Look under **Execution Order:** for the cluster. This schedules its active members together.
+3. Add any other clusters you want to act. Check that each appears once.
+
+   ![The Resident cluster appears once in the execution order.](images/execution-order.png)
+
+4. Select **Lock the Simulation Loop**. Check for **Locked**.
 
 ### Step 7. Choose the language models
 
-Open "LLM Models". LLM means large language model. Under "Model roles", you will see six jobs for the Agents. You can use one model for all six.
+Open **LLM Models**. Under **Role group**, select **Agent**. You can use one model for all six roles. Repeat the following steps for **Task Planner**, **Decomposition**, **Responder / Narrator**, **Summary**, **Tool Planner** and **Tool Execution**.
 
-Ollama models ending in `:cloud` or `-cloud` run online. For local use, choose a model you have already downloaded.
+1. Select the role under **Model roles**. Choose a service under **Available Providers**.
+2. For OpenAI or OpenRouter, enter the provider’s API key if prompted. Press Enter or Return to save it locally. For Ollama, select **Test Connection**. Success confirms Ollama is running.
+3. Under **Model**, choose the model. For local use, select a downloaded model without the `:cloud` or `-cloud` suffix. If **Verify selected model** appears, select it to check availability.
 
-For each job in the "Agent" group, follow these steps.
+   ![Task Planner with Ollama and a selected model.](images/model-roles.png)
 
-1. Select the job in "Model roles". Its settings appear in the middle.
-2. Choose a service under "Available Providers".
-3. For OpenAI or OpenRouter, enter the provider's API key if needed. Press Enter or Return to save it locally.
-4. For Ollama, select "Test Connection". A successful connection only tells you that Ollama is running.
-5. Choose a model under "Model". If "Verify selected model" appears, use it to check availability.
+4. Check **Role overview** for **Ready** before moving to the next role.
 
-   ![Arrows mark "Task Planner", the "Ollama" provider and the model chosen for this job.](images/model-roles.png)
+   ![Task Planner marked Ready in Role overview.](images/model-ready.png)
 
-6. Check "Role overview". Look for "Ready" before moving to the next job.
+#### If the network includes pathways
 
-   ![In "Role overview", the Task Planner card shows "Ready".](images/model-ready.png)
+Both options under **Embedding model** send text to OpenRouter to match tasks with pathways. The default choice can lock without a key and then fail during the run.
 
-If you used Pathway Builder, do this before locking. Both choices under "Embedding model" send text to OpenRouter to match tasks with pathways. The default choice can lock without a key and fail during the run.
+1. Select **Pathway embeddings**.
+2. If **OpenRouter API key** appears, enter your key and press Enter or Return. The field disappears when the app recognises the saved key.
 
-1. Select "Pathway embeddings".
-2. If "OpenRouter API key" appears, enter the key and press Enter or Return. The field disappears once the saved key is recognised.
+   ![Pathway embeddings with the OpenRouter API key field.](images/pathway-embeddings.png)
 
-   ![Arrows mark "Pathway embeddings" and the empty "OpenRouter API key" field.](images/pathway-embeddings.png)
+#### Lock the model settings
 
-Select "Lock Agent LLM Configuration". Look for "Locked" on the role cards. With all earlier sections locked, "Run" opens for use.
+Select **Lock Agent LLM Configuration**. Look for **Locked** on the role cards. When all earlier sections are locked, **Run** becomes available.
 
-![All six roles show as ready above "Lock Agent LLM Configuration".](images/model-lock.png)
+![Six roles ready to lock.](images/model-lock.png)
 
-### Step 8. Start the run
+### Step 8. Start and monitor the run
 
-1. Open "Run". If you see "Needs attention", select "Review all setup issues" before continuing.
-2. Check "Run storage". Keep the default local folder if it has enough space.
-3. Review "Enable watcher". It can restart an interrupted run automatically. It respects "Pause Simulation" and "Cancel Simulation".
+1. Open **Run**. If you see **Needs attention**, select **Review all setup issues** and resolve them before continuing.
+2. Check **Run storage**. Keep the default local folder if it has enough free space.
+3. Review **Enable watcher**. The watcher can restart an interrupted run automatically. It respects **Pause Simulation** and **Cancel Simulation**.
 
-   ![Arrows mark "Enable watcher" and "Run Simulation".](images/start-simulation.png)
+   ![Enable watcher and Run Simulation.](images/start-simulation.png)
 
-Online requests can cost money from the next step. Automatic recovery can make further requests. Closing the browser tab does not stop the run.
+   > **Check costs before starting.** Online requests can incur charges, including requests during automatic recovery. Closing the browser tab leaves the simulation running. Keep the start window open.
 
-4. Select "Run Simulation". The app saves the settings and shows "Live progress".
-5. Watch "Live input" and "Live responses" to follow the households. Check "Failures" if progress stops.
+4. Select **Run Simulation**. The engine saves the settings and shows **Live progress**.
+5. Follow the households in **Live input** and **Live responses**. Check **Failures** if progress stops.
 
-   ![In this example, Resident 1 receives an offer of a lift in "Live input" and chooses to leave in "Live responses".](images/live-responses.png)
+   ![In this example, Resident 1 receives an offer of a lift and chooses to leave.](images/live-responses.png)
 
-6. Wait for "Simulation complete". The download controls appear under "Run controls".
+6. Wait for **Simulation complete**. The download controls appear under **Run controls**.
 
-To take a break, select "Pause Simulation" and wait for "Simulation paused". To stop the run, select "Cancel Simulation". Keep the start window open while work is in progress.
+To take a break, select **Pause Simulation** and wait for **Simulation paused**. To stop the run, select **Cancel Simulation**. These controls are unavailable during final verification and publication of the results. See [Recover a run](#recover-a-run) before restarting.
 
-![Arrows mark "Pause Simulation" and "Cancel Simulation" under "Run controls".](images/pause-simulation.png)
+![Pause Simulation and Cancel Simulation under Run controls.](images/pause-simulation.png)
 
 ### Step 9. Save the result for Reflection
 
-1. Select "Download Reflection data". For files over 8 MB or of unknown size, select "Save Reflection data to Downloads" instead.
+1. Under **Run controls**, select **Download Reflection data**. For files over 8 MB or of unknown size, use **Save Reflection data to Downloads** instead.
 
-   ![Under "Run controls", the arrow points to "Download Reflection data" below "Download report".](images/reflection-data.png)
+   ![Download Reflection data below Download report.](images/reflection-data.png)
 
-2. Find `reflection_signals_simulation_engine_<run_id>.json` in your downloads. The run identifier in the name distinguishes it from other runs.
-3. On the home page, select "Reflection".
-4. Follow the [Reflection Engine guide](../../../docs/reflection.md) to open the file and trace the household's decision.
-
-"Download report" saves a separate summary of the run. Keep the Reflection data file for the next guide.
+2. Find `reflection_signals_simulation_engine_<run_id>.json` in your downloads. The run identifier distinguishes this file from other runs. **Download report** saves a separate summary.
+3. On the home page, select **Reflection**. Follow the [Reflection Engine guide](../../../docs/reflection.md) to open the JSON file and trace a household’s decision.
 
 ## Save your work and return later
 
-While designing, select "Update checkpoint" to save unfinished edits as well as settings you have applied. Wait for confirmation. A checkpoint preserves drafts, but you still need to save or publish them before running.
+| What you want to keep | How to save it |
+|---|---|
+| Unfinished edits and applied settings | Select **Update checkpoint** and wait for confirmation. You still need to save or publish the drafts before running. |
+| A named copy of the applied design | In **Project & artefacts**, enter an **Artifact name** and select **Save**. The automatic copy made when you start a run also contains only applied settings. |
 
-"Save" in "Project & artefacts" and the automatic copy made at launch include only settings you have applied.
+![Bushfire Warning Study entered as the artifact name beside Save.](images/save-design.png)
 
-![Enter Bushfire Warning Study in "Artifact name" and select "Save".](images/save-design.png)
+**Save current edits first.** Loading a copy immediately replaces the open design.
 
-Loading a saved copy immediately replaces your open design. Save any changes you want to keep first.
+1. Open **Project & artefacts**. Choose your project under **Active project**.
+2. Choose the copy under **Saved artifacts**.
 
-1. Open "Project & artefacts".
-2. Choose your project under "Active project".
-3. Choose the copy under "Saved artifacts".
+   ![The saved design for Bushfire Warning Study and Load artifact.](images/load-design.png)
 
-   ![Arrows mark "Saved artifacts" and "Load artifact" for Bushfire Warning Study.](images/load-design.png)
+3. Select **Load artifact**. Look for **Simulation artifact loaded**.
 
-4. Select "Load artifact". Look for "Simulation artifact loaded".
-
-Saved copies exclude API keys. If you see "Provider credentials required", enter the missing keys in "LLM Models".
+Saved copies exclude API keys. If you see **Provider credentials required**, enter the missing keys in **LLM Models**.
 
 ## Change a design
 
-Wait until there is no active run. Take a checkpoint first.
+Wait until there is no active run. Select **Update checkpoint** before unlocking the design. Unlock only the sections needed for your change.
 
-- To change a model, select "Unlock Agent LLM Configuration". Change the role and lock the group again.
-- To change which households act, select "Unlock Lifecycle Configuration". Adjust the budget and lock it again.
-- To edit colours, unlock the model settings, lifecycle, exposure and simulation loop first. Then select "Unlock ABM Design". Switching "Authoring mode" erases the colours you painted.
-- To change placement, select "Unlock Spawn Design" after unlocking the map. This clears colours and later settings.
-- To change the network, unlock placement first. "Unlock grid size and reset ABM design" clears the map and later settings. Then select "Unlock" in "Layer view".
+- **Model.** Select **Unlock Agent LLM Configuration**, change the role and lock the group again.
+- **Turn budget.** Select **Unlock Lifecycle Configuration**, adjust the budget and lock it again.
 
-For an individual household, open its row in "Elements". Use "Save identity", "Save agent runtime settings" and "Save agent design" for their respective sections. Publishing the cluster again can overwrite individual changes.
+For changes to the map or network, follow the sequence below and stop when you reach the part you want to edit.
 
-## If something goes wrong
+1. **Colours.** Unlock the model settings, lifecycle and exposure. Select **Unlock Simulation Loop**, then **Unlock ABM Design**. Switching **Authoring mode** erases the colours you painted.
+2. **Placement.** Select **Unlock Spawn Design**. This clears colours and later settings.
+3. **Network.** Select **Unlock grid size and reset ABM design**. This clears the map and later settings. In **Layer view**, select **Unlock**.
+
+To edit one household, open its row under **Elements**. Use **Save identity**, **Save agent runtime settings** and **Save agent design** for their respective sections. Publishing the cluster again can overwrite individual changes. Lock the edited sections again before running.
+
+## Troubleshooting
 
 | What you see | What to do |
 |---|---|
-| The network will not load | Select "Refresh Networks" and choose the publication again. If that fails, publish again in Network Builder. |
-| "Network Design could not be locked" | Check each household has an "Agent role" and at least one saved profile variable. |
-| "Lock ABM Design" is unavailable | Check each stage for "Unsaved changes". Select "Save DP grid" on each unfinished stage. |
-| "Run" reports missing instructions | Return to the cluster. Save the drafts and select "Publish design to child agents" before locking again. |
-| "Checkpoint not saved" | Check free space and write access. Select "Retry checkpoint". |
-| The run page closed | Reopen "Simulation". Check "Active project" in "Project & artefacts", then open "Run". |
-| "Simulation status unavailable" | Select "Retry simulation status" in "Project & artefacts". The run may still be active. |
+| The network will not load | Check that no run is active and the network is unlocked. Select **Refresh Networks** and check the revision. If necessary, publish again in Network Builder. |
+| **Network Design could not be locked** | Check that each household has an **Agent role** and at least one saved profile variable. |
+| **Lock ABM Design** is unavailable | Check each decision point for **Unsaved changes**. Select **Save DP grid** on each unfinished grid. |
+| **Run** reports missing instructions | [Unlock the network](#change-a-design), return to the cluster, save the drafts and select **Publish design to child agents**. Rebuild any cleared settings and lock the design again. |
+| **Checkpoint not saved** | Read the message. If a write failed, check free space and write access. Use **Retry checkpoint** to retry the same snapshot. For invalid settings, correct them and create a new checkpoint. |
+| The run page closed | Reopen **Simulation**. Check **Active project** in **Project & artefacts**, then open **Run**. |
+| **Simulation status unavailable** | Select **Retry simulation status** in **Project & artefacts**. The run may still be active. |
 
 ### Recover a run
 
-Continuing or retrying model requests can incur further charges. Use the action that matches the message.
+Continuing a run or retrying a model request may incur further charges. **Restart Simulation** and **Retry Simulation** begin a new attempt from the start. The new attempt loses partial progress and can repeat paid work.
 
-- For a paused or interrupted simulation, select "Continue Simulation" to resume from saved progress.
+| Situation | Action |
+|---|---|
+| Paused or interrupted | Select **Continue Simulation** when available to resume from saved progress. |
+| **Waiting for provider** | Check your provider account or restart local Ollama. Select **Retry unresolved operation**. |
+| Finished but awaiting verification | Select **Retry finalization** to check saved results without making new model calls. |
+| Reflection data missing | Look for **Download diagnostic capture** or **Save diagnostic capture to Downloads**. Reflection can use `reflection_signals_capture.json` only if the embedded data passes validation. |
 
-  ![The arrow points to "Continue Simulation" for a paused run.](images/continue-simulation.png)
-
-- For "Waiting for provider", check your account or restart local Ollama. Select "Retry unresolved operation" to resume.
-- If the run finished but needs verification, select "Retry finalization". This checks saved results without new model calls.
-- If Reflection data is missing, look for "Download diagnostic capture" or "Save diagnostic capture to Downloads". Reflection can use `reflection_signals_capture.json` only if its contents pass validation.
-
-"Restart Simulation" and "Retry Simulation" start again from the beginning. You lose partial progress and can pay again for work already done.
+![Continue Simulation for a paused run.](images/continue-simulation.png)

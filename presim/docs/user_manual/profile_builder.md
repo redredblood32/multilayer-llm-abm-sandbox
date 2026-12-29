@@ -1,46 +1,45 @@
 # Profile Builder user guide
 
-Profile Builder creates a population for your simulation. Each simulated person or household is called an Agent. You describe the group, and a language model writes a short profile for each Agent.
+Profile Builder creates a synthetic population for your simulation. You set the proportions of characteristics in the population. The software proposes combinations of those characteristics, and a language model checks them and writes a profile for each agent.
 
-The [worked example](../../../docs/worked-example.md) asks how a household without a car managed to leave after a bushfire warning. Picture three fictional households. One has a car. Another lives near bushland and relies on a neighbour for transport. The third lives away from bushland.
+In the [worked example](../../../docs/worked-example.md), each agent represents one of 100 fictional households. You’ll set targets for vehicle access and location, then use the finished profiles to find a household near bushland that relies on a neighbour for transport.
 
-You'll create 100 households. You choose how many should have cars and how many should live near bushland. You'll look for individual households in the results.
+[Set up the population](#set-up-the-population) · [Generate profiles](#generate-profiles) · [Check the results](#check-the-results) · [Troubleshooting](#troubleshooting)
 
 ## Before you start
 
-Install the software using the [setup instructions](../../../docs/installation.md). Steps 1 to 3 need no model or API key. To generate profiles, you need a language model, an AI tool that reads and writes text.
+Follow the [setup instructions](../../../docs/installation.md). **You can complete Steps 1–3 without a model or API key.** Stop when the population settings show **Locked**.
 
-- For local use, start Ollama on your computer. Download the model you want to use in Ollama first. There is no provider fee for running it locally.
-- For online use, get an API key from OpenAI or OpenRouter. Treat this key like a password. The service receives the text you submit and may charge for each request.
+To continue, choose how to run the language model.
 
-Setup is free. Online charges can start when you review the rules in Step 5. Generating the profiles usually makes many more requests.
+- **Local model.** Start Ollama and download the model you intend to use. Running a downloaded model on your computer carries no provider fee. Models marked `:cloud` or `-cloud` run online.
+- **Online provider.** Have an OpenAI or OpenRouter API key ready. Treat it like a password. The provider receives the text you submit and may charge per request. Charges can begin at **Review viability rules** in Step 5. Generating profiles usually makes many more requests.
 
-## Create your first population
+## Set up the population
 
 ### Step 1. Open a project
 
-1. Double-click `Windows/Start.cmd` on Windows or `macOS/Start.command` on a Mac. The home page opens in your browser. Keep the start window open.
-2. Select "Pre-Simulation". You'll see "Profile Builder".
-3. In the sidebar, select "New project".
-4. In "Project name", enter `Bushfire Warning Study`.
+1. Double-click `Windows/Start.cmd` on Windows or `macOS/Start.command` on a Mac. Keep the start window open.
+2. On the browser home page, select **Pre-Simulation**. Profile Builder opens.
+3. In the sidebar, select **New project**. Enter `Bushfire Warning Study` in **Project name**.
 
-   ![The project name is Bushfire Warning Study. An arrow points to "Create and open".](images/profile-create.png)
+   ![The project name and the Create and open button.](images/profile-create.png)
 
-5. Select "Create and open". Check that the name follows "Active:" in the sidebar.
+4. Select **Create and open**. Check the project name beside **Active** in the sidebar.
 
-Keep this project open. Changing projects clears the form. A group you saved on the page could still be in the table.
+Keep this project selected. Switching projects clears the form, but groups you queued earlier may still appear in the table.
 
 ### Step 2. Name the group
 
-Under "Agent population configuration", enter `Resident` in "Agent type". Each household gets this label, whether it owns a car or needs a lift.
+Under **Agent population configuration**, enter `Resident` in **Agent type**. Every household in this group shares the same label.
 
-### Step 3. Describe the households
+### Step 3. Set the target proportions
 
-1. Under "Population sampling setup", leave "Population Size (N)" at `100`.
+1. Under **Population sampling setup**, leave **Population Size (N)** at `100`.
 
-   ![Arrows mark Resident under "Agent type" and 100 under "Population Size (N)".](images/profile-group.png)
+   ![The Resident group has a target population of 100.](images/profile-group.png)
 
-2. Replace the example age rows with the four rows below. Use the blank row at the bottom to add the fourth.
+2. Replace the sample age rows with the four rows below. Use the blank row at the bottom to add the fourth.
 
    | variable | value | proportion |
    |---|---|---|
@@ -49,101 +48,97 @@ Under "Agent population configuration", enter `Resident` in "Agent type". Each h
    | location | near bushland | 0.60 |
    | location | away from bushland | 0.40 |
 
-   A variable is something that differs between households. Its proportion tells you how common each value should be. For example, `0.65` means you want 65 of the 100 households to have a car.
+   Each variable needs at least two distinct values. Its proportions must add up to `1`. The targets describe each variable separately. For example, `0.65` means you want 65 households with a car. You also want 60 near bushland. You haven’t specified how many households meet both conditions.
 
-   Give each variable at least two values. The proportions for each variable must add up to `1`.
+   ![The two vehicle access proportions are 0.65 and 0.35.](images/profile-targets.png)
 
-   ![The four household rows with arrows pointing to the vehicle access proportions of 0.65 and 0.35.](images/profile-targets.png)
+   To use a spreadsheet instead, select **Upload target proportions** before locking the setup. Use a `.csv` or `.xlsx` file with the same three column names.
 
-3. Leave "Optimizer settings" as they are.
-4. Select "Lock Optimizer Setup". Look for "Locked". If you see an error, check the spelling and totals in each group of rows.
+3. Keep the default **Optimizer settings**. Select **Lock Optimizer Setup**. If you see an error, check the spelling and totals for each variable.
 
-### Step 4. Choose the models
+**Stop here for the exercise without a model.** Once **Population sampling setup** shows **Locked**, you’ve finished defining the population targets.
 
-Under "Large language model (LLM) settings", you'll see three jobs. Steps 4 to 8 use fictional replies and results.
+## Generate profiles
 
-| Tab | What the model does | Example reply in plain language |
+### Step 4. Choose a model for each task
+
+Open **Large language model (LLM) settings**. You can use the same model on all three tabs. The replies and results below illustrate the fictional example. Your results may differ.
+
+| Tab | What the model does | Example in plain language |
 |---|---|---|
-| "Viability rule review" | Looks for combinations that would be impossible. | All four combinations of location and vehicle access are possible. |
-| "Viability checks" | Checks proposed households against the rules. | Yes, a household near bushland can depend on a neighbour for transport. |
-| "Profile generation" | Fills in the household's details. | This household lives near bushland. It has no car and relies on a neighbour. |
+| **Viability rule review** | Identifies impossible combinations. | All four combinations of vehicle access and location are possible. |
+| **Viability checks** | Checks each proposed household against the rules. | A household near bushland can depend on a neighbour for transport. |
+| **Profile generation** | Writes the household’s profile. | This household lives near bushland. It has no car and relies on a neighbour. |
 
-You can use the same model for all three. Repeat these steps on each tab.
+Repeat these steps on **each of the three tabs**.
 
-1. Under "Provider", choose "Ollama", "OpenAI" or "OpenRouter".
-2. For an online service, enter its API key if needed. Press Enter or Return. "Key stored" means the key is saved locally.
-3. Select "Lock Provider". The model list appears.
-4. Choose a "Model". For Ollama, check that you've downloaded the exact model you select. The picture shows one example.
+1. Under **Provider**, choose **Ollama**, **OpenAI** or **OpenRouter**.
+2. For an online service, enter its API key if needed. Press Enter or Return. **Key stored** means the key is saved locally.
+3. Select **Lock Provider** to see the model list.
+4. Choose a **Model**. For local use with Ollama, select the exact model you downloaded.
 
-   ![Arrows mark "Ollama" under "Provider" and "qwen3.8:27b" under "Model".](images/profile-model.png)
+   ![Ollama is selected with qwen3.8:27b as the example model.](images/profile-model.png)
 
-5. Select "Lock LLM Configuration". Check for "Locked" before moving to the next tab.
+5. Select **Lock LLM Configuration**. Check for **Locked** before moving to the next tab.
 
-   ![An arrow points to "Lock LLM Configuration" below "Timeout (seconds)".](images/profile-lock.png)
+   ![Lock LLM Configuration appears below Timeout (seconds).](images/profile-lock.png)
 
-### Step 5. Check the rules
+### Step 5. Review and confirm the rules
 
-Under "Viability rules and instructions", keep the supplied text.
+Under **Viability rules and instructions**, keep the supplied text. Select **Lock rule-review instructions**, **Lock viability instructions** and **Lock generation instructions**.
 
-1. Select "Lock rule-review instructions".
-2. Select "Lock viability instructions".
-3. Select "Lock generation instructions".
+**The next action sends your targets and instructions to the selected model.** An online provider may charge for each review.
 
-The next step sends your targets and instructions to the chosen model. An online service may charge each time you repeat it.
+1. Select **Review viability rules**. Wait until **Confirm viability rules** becomes available.
 
-4. Select "Review viability rules". Wait until you can select "Confirm viability rules".
+   ![The completed review shows an empty table between the review and confirmation buttons.](images/profile-rules.png)
 
-   In this example, the table says "empty". The model found no combinations to rule out.
+2. Read each proposed rule and its reason. In this example the table says **empty** because the model proposed no exclusions. A rule excluding households away from bushland that need a lift would change the population.
+3. If you see **Marginal conflict**, the rules exclude every combination containing a value with a positive target. You can still confirm, but the population cannot meet that target under those rules. Check your targets and instructions before continuing.
+4. If the rules suit your study, select **Confirm viability rules**, even for an empty list. Look for **Locked**.
 
-   ![The empty table sits between "Review viability rules" and "Confirm viability rules". Arrows mark both buttons.](images/profile-rules.png)
+### Step 6. Queue the group
 
-5. Read each rule. For example, a household can live away from bushland and still need a lift. A rule excluding that combination would change your population.
-6. If the rules suit your study, select "Confirm viability rules". Do this even if the list is empty. Look for "Locked".
+**Keep this browser tab open until generation starts.** Refreshing or closing it can clear the queue.
 
-"Marginal conflict" means the rules exclude a value you asked for. Review the targets or instructions before proceeding.
+1. Under **Saved population configurations**, select **Save new configuration**.
+2. Check that the first row, `O1`, shows `Resident`, a population of `100` and **Ready**. The form resets so you can add another group with a different agent type.
 
-### Step 6. Save the group
-
-Keep this tab open until generation starts. Refreshing or closing it can erase the groups you queue here.
-
-1. Under "Saved population configurations", select "Save new configuration".
-2. Check that row "O1" lists `Resident`, a population of `100` and the status "Ready". The form clears so you can add another group.
-
-   ![Arrows mark "Save new configuration" and "Ready" in the row for 100 Resident households.](images/profile-save.png)
+   ![The saved Resident configuration shows 100 agents and Ready.](images/profile-save.png)
 
 ### Step 7. Generate the profiles
 
-Check the project name in the sidebar. Look for "Ready" beside "Generate agent profiles". Larger groups take longer and can cost more.
+Check the active project and every row in **Saved population configurations**. For this example, only the `Resident` group should appear. Look for **Ready** beside **Generate agent profiles**.
 
-Online services can charge for checks and writing across the entire population.
+**Generation processes every queued group.** Online providers can charge for both the checks and the writing. Larger populations can take longer and cost more.
 
-1. Select "Generate all profiles". Progress appears on the page.
+1. Select **Generate all profiles** and follow the progress on the page.
 
-   ![The section says "Ready". An arrow points to "Generate all profiles".](images/profile-generate.png)
+   ![The Generate agent profiles section is ready to run.](images/profile-generate.png)
 
-2. Watch for "Action required". This means the tool reached its limit while trying to match your targets. "Accept" allows more attempts and may cost more. "Reject" continues with the candidates already available.
-3. Wait for "Population build complete".
+2. If **Action required** appears, population matching has reached its current limit. **Accept** allows more attempts and may increase costs. **Reject** ends the search and continues with the candidates already available.
+3. Wait for **Population build complete**.
 
-   ![An arrow marks "Population build complete". The example shows 100 Agents saved to the project.](images/profile-complete.png)
+   ![The completion message confirms that 100 agents were saved to the project.](images/profile-complete.png)
 
-To stop early, select "Cancel generation". The other builders won't receive a partial population.
+To stop early, select **Cancel generation**. The other builders won’t receive a partial population.
 
-### Step 8. Check the result
+## Check the results
 
-1. Under "Results and export", look for "Published". The other builders can now use the population in your local project.
+### Step 8. Verify the population and download a copy
 
-   ![Arrows mark "Published" and the example count of 100 out of 100 profiles.](images/profile-published.png)
+1. Under **Results and export**, check the **Profiles** count and look for **Published**. This means the population is available to the other builders in the active local project.
 
-2. Under "Stage 1 target fit", compare "Target" with "Stage 1 achieved" in the `has car` row. Here, both show `65.00%`. Your figures may differ.
+   ![The published example shows 100 of 100 profiles.](images/profile-published.png)
 
-   If you also see "Stage 2 achieved", use that column for the final population.
+2. In **Stage 1 target fit**, compare **Target** with **Stage 1 achieved** for each value. In the example, both figures for `has car` are `65.00%`.
 
-   ![Arrows mark the 65.00% result for households with a car and the "Download result" button.](images/profile-results.png)
+   If the builder selected profiles from a larger pool, look in **Stage 1 versus MMR fit**. Use **Stage 2 achieved** for the final population.
 
-3. Select "Download result" to keep a copy. The summary is in `profile_builder_report.docx` inside the ZIP archive.
-4. Open `profiles.csv` in the archive. Look for a household near bushland without a car.
+   ![The Stage 1 table shows 65.00% for households with a car. Download result appears below the table.](images/profile-results.png)
 
-   Here are the first four columns for three example households.
+3. Select **Download result** and extract the ZIP archive. Open `profile_builder_report.docx` for the summary and `profiles.csv` for the final profiles. Any `stage1_profiles` files describe the earlier candidate pool.
+4. In `profiles.csv`, find a household near bushland without a car. These are the first four columns for three example households.
 
    | profile_index | agent_type | vehicle access | location |
    |---|---|---|---|
@@ -151,32 +146,29 @@ To stop early, select "Cancel generation". The other builders won't receive a pa
    | 1 | Resident | no car relies on neighbour | near bushland |
    | 2 | Resident | has car | away from bushland |
 
-   In this example, household `1` needs a lift. Note the `profile_index` for the household you find in your file.
-
-Under "Handoffs", check that "Profile data for Pathway Builder" says "Available". The number beside it identifies the saved version.
+   In this example, household `1` needs a lift. Record the `profile_index` from your own file. If you’re following the worked example, also record the identifiers of a second household with a car and a third away from bushland.
 
 ## What to do next
 
-Keep the same project selected. No file upload is needed.
+Keep the same project selected. The other builders read the saved profiles directly, so you can continue without uploading the ZIP.
 
-- Choose [Pathway Builder](pathway_builder.md) to explore what households might consider doing after a warning.
-- Choose [Network Builder](network_builder.md) to connect households using just their profiles.
+- **Add optional pathways.** Under **Handoffs**, check that **Profile data for Pathway Builder** shows **Available**. The number after `r` identifies the saved revision. Open [Pathway Builder](pathway_builder.md) to explore what households might consider doing after a warning. If you publish a new population, generate its pathways again.
+- **Connect households using profiles alone.** Check that **Agent data for Network Builder** shows **Available · profile only**. Open [Network Builder](network_builder.md).
 
-If you publish a new population, repeat Pathway Builder to include pathways for those households.
+## Return to a project
+
+Start the software again with `Windows/Start.cmd` or `macOS/Start.command`. Select **Pre-Simulation** and choose the study under **Project**. Look in **Results and export** for the completed download.
 
 ## Change your settings
 
-- To use a spreadsheet, select "Upload target proportions" before locking. Use a `.csv` or `.xlsx` file with the three column names from Step 3.
-- Reviewing rules again can incur another charge. To change a saved group, select "Edit" on its row. Use "Unlock Optimizer Setup" to change proportions. Lock the setup and review the rules again. Select "Update selected configuration" when finished.
-- To change a model, select "Unlock LLM Configuration" on its tab. To change services too, select "Unlock Provider". Lock your choices again.
+- **Change target proportions.** Select **Edit** beside the saved group, then **Unlock Optimizer Setup**. Change the proportions and lock the setup again. Repeat Step 5, including all three instruction locks. The provider may charge for another review. Select **Update selected configuration** to save the changes.
+- **Change a model.** Select **Unlock LLM Configuration** on the relevant tab. To change services, also select **Unlock Provider**. Lock the provider and model again as needed.
 
-## If something goes wrong
+## Troubleshooting
 
 | What you see | What to do |
 |---|---|
-| A button is grey | Check each earlier section for "Locked". Check all three model tabs. |
-| "Population build stopped" | Read the error. Check that Ollama is running and has the model, or check your online key and connection. For a timeout, unlock the model and increase "Timeout (seconds)". |
-| "Population built but could not be saved" | Free some disk space. Generating again can incur fresh charges. |
-| "Download result" is missing | Wait for the run to finish. After a failed or cancelled run, "Handoffs" may still show an earlier population. |
-
-To return later, open `Windows/Start.cmd` or `macOS/Start.command`. Select "Pre-Simulation". Choose your study under "Project". Look under "Results and export" for the download.
+| A button is grey | Check the locks in the preceding sections. To generate profiles, you need at least one saved group and all three model tabs locked. |
+| **Population build stopped** | Read the error. Check that Ollama is running with the selected model available, or check your online key and connection. For a timeout, unlock the model, increase **Timeout (seconds)** and lock it again. |
+| **Population built but could not be saved** | Check the active project and available disk space. Free space if needed. Generating again may incur further charges. |
+| **Download result** is missing | Wait for the build to finish. After a failed or cancelled build, **Handoffs** may still refer to an earlier population. |
